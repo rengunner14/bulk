@@ -187,6 +187,7 @@ window.dash = (() => {
   transition: transform 320ms cubic-bezier(.3, 1.3, .5, 1);
 }
 .bt-seg.sm { --n: 3; width: 138px; }
+.bt-seg.sm.w4 { --n: 4; width: 176px; }
 .bt-seg.sm button { min-height: 28px; padding: 6px 4px; font-size: 12px; }
 
 .bt-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px; scroll-padding-inline: 18px; -webkit-overflow-scrolling: touch; }
@@ -294,9 +295,10 @@ window.dash = (() => {
   <section class="bt-card" id="history">
     <div class="bt-cardhead">
       <h2>Nutrition</h2>
-      <div class="bt-seg sm" id="hrange" role="group" aria-label="Nutrition range">
+      <div class="bt-seg sm w4" id="hrange" role="group" aria-label="Nutrition range">
         <span class="thumb" aria-hidden="true"></span>
-        <button type="button" data-range="30" aria-pressed="true">1M</button>
+        <button type="button" data-range="14" aria-pressed="true">2W</button>
+        <button type="button" data-range="30" aria-pressed="false">1M</button>
         <button type="button" data-range="91" aria-pressed="false">3M</button>
         <button type="button" data-range="0" aria-pressed="false">All</button>
       </div>
@@ -378,14 +380,14 @@ window.dash = (() => {
   dash.calc('averages', {
     inputs: ['daily', 'targets'],
     title: 'Averages by range',
-    description: 'For each range (30 days, 91 days, all) and macro: the daily average over finished days (today and days with nothing logged are skipped) and how many of those days were on target: calories and carbs within 10% of target, protein at least 95%, fat at most 105%.',
+    description: 'For each range (14 days, 30 days, 91 days, all) and macro: the daily average over finished days (today and days with nothing logged are skipped) and how many of those days were on target: calories and carbs within 10% of target, protein at least 95%, fat at most 105%.',
     fn: (daily, targets) => {
       const t = targets[0] || {};
       const today = tokyoToday();
       const done = daily.filter((d) => d.date < today);
       const ok = { kcal: (v, g) => Math.abs(v - g) <= g * 0.1, carbs: (v, g) => Math.abs(v - g) <= g * 0.1, protein: (v, g) => v >= g * 0.95, fat: (v, g) => v <= g * 1.05 };
       const rows = [];
-      for (const range of [30, 91, 0]) {
+      for (const range of [14, 30, 91, 0]) {
         const days = (range ? done.slice(-range) : done).filter((d) => d.logged);
         for (const m of ['kcal', 'protein', 'carbs', 'fat']) {
           const target = Number(t[m]);
@@ -484,7 +486,7 @@ window.dash = (() => {
   let shownToday = null;  // jump back to today whenever the JST date changes
   let metric = 'kcal';
   let range = 91;
-  let hrange = 30;
+  let hrange = 14;
   let swipeDir = 0;
 
   const relLabel = (d) => {
@@ -705,7 +707,7 @@ window.dash = (() => {
     let right = 0; yAxis.selectAll('text').each(function () { right = Math.max(right, this.textContent.length * 6.6); });  // svg is not in the page yet, so estimate label width
     yAxis.attr('transform', `translate(${W - right - 6},0)`).selectAll('text').attr('x', 4).attr('dy', '-0.35em');
     const x = d3.scaleBand(rows.map((r) => r.date), [0, W - right - 12]).padding(rows.length > 40 ? 0.2 : 0.3);
-    const every = [1, 2, 7, 14, 28].find((e) => rows.length / e <= Math.max(1, Math.floor((W - right) / 46))) || Math.ceil(rows.length / 5);
+    const every = [1, 2, 7, 14, 28].find((e) => rows.length / e <= Math.max(1, Math.floor((W - right) / 38))) || Math.ceil(rows.length / 5);
     svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.date).filter((_, i) => (rows.length - 1 - i) % every === 0)).tickFormat((d) => md(parse(d)))).call(fixAxis);
     const bw = Math.min(28, x.bandwidth());
     const tip = tipFor(box);
