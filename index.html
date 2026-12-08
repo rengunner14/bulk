@@ -60,18 +60,20 @@ window.dash = (() => {
   };
 })();
 </script>
+<!-- PAGE START: shared with the Claude dashboard (files/index.html). Edit here, then copy this block there. -->
 <style>
 #dash-root { --dash-gutter: 0px; }
 /* Liquid Glass: translucent cards over a soft colour field, SF type, Fitness-style rings */
 .bt {
   --g-canvas: #f2f2f7;
-  --g-blob1: rgba(255, 45, 85, .22); --g-blob2: rgba(50, 173, 230, .22); --g-blob3: rgba(52, 199, 89, .18);
-  --g-glass: rgba(255, 255, 255, .58); --g-glass-strong: rgba(255, 255, 255, .82);
-  --g-edge: rgba(255, 255, 255, .75); --g-hair: rgba(60, 60, 67, .14);
-  --g-shadow: 0 10px 34px rgba(0, 0, 0, .07), 0 1px 2px rgba(0, 0, 0, .04);
-  --g-label: #000; --g-label2: rgba(60, 60, 67, .62); --g-label3: rgba(60, 60, 67, .32);
-  --g-fill: rgba(120, 120, 128, .14); --g-sel: #fff;
+  --g-blob1: rgba(255, 45, 85, .20); --g-blob2: rgba(50, 173, 230, .20); --g-blob3: rgba(52, 199, 89, .16);
+  --g-glass: rgba(255, 255, 255, .66); --g-glass-strong: rgba(255, 255, 255, .88);
+  --g-edge: rgba(255, 255, 255, .9); --g-hair: rgba(60, 60, 67, .13);
+  --g-shadow: 0 8px 30px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .05);
+  --g-label: #000; --g-label2: rgba(60, 60, 67, .64); --g-label3: rgba(60, 60, 67, .3);
+  --g-fill: rgba(120, 120, 128, .12); --g-sel: #fff;
   --c-kcal: #ff2d55; --c-protein: #34c759; --c-carbs: #32ade6; --c-fat: #ff9500; --c-weight: #5856d6;
+  --c-over: #ff3b30; --c-over-bg: rgba(255, 59, 48, .13);
   --f-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", sans-serif;
   --f-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Helvetica Neue", sans-serif;
   --f-round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -79,22 +81,24 @@ window.dash = (() => {
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bt {
   --g-canvas: #000;
   --g-blob1: rgba(255, 55, 95, .28); --g-blob2: rgba(100, 210, 255, .2); --g-blob3: rgba(48, 209, 88, .16);
-  --g-glass: rgba(44, 44, 46, .52); --g-glass-strong: rgba(58, 58, 60, .8);
-  --g-edge: rgba(255, 255, 255, .14); --g-hair: rgba(84, 84, 88, .55);
+  --g-glass: rgba(44, 44, 46, .52); --g-glass-strong: rgba(58, 58, 60, .86);
+  --g-edge: rgba(255, 255, 255, .13); --g-hair: rgba(84, 84, 88, .55);
   --g-shadow: 0 10px 34px rgba(0, 0, 0, .45);
   --g-label: #fff; --g-label2: rgba(235, 235, 245, .62); --g-label3: rgba(235, 235, 245, .3);
-  --g-fill: rgba(118, 118, 128, .26); --g-sel: rgba(255, 255, 255, .2);
+  --g-fill: rgba(118, 118, 128, .24); --g-sel: rgba(255, 255, 255, .2);
   --c-kcal: #ff375f; --c-protein: #30d158; --c-carbs: #64d2ff; --c-fat: #ff9f0a; --c-weight: #7d7aff;
+  --c-over: #ff453a; --c-over-bg: rgba(255, 69, 58, .2);
 } }
 :root[data-theme="dark"] .bt {
   --g-canvas: #000;
   --g-blob1: rgba(255, 55, 95, .28); --g-blob2: rgba(100, 210, 255, .2); --g-blob3: rgba(48, 209, 88, .16);
-  --g-glass: rgba(44, 44, 46, .52); --g-glass-strong: rgba(58, 58, 60, .8);
-  --g-edge: rgba(255, 255, 255, .14); --g-hair: rgba(84, 84, 88, .55);
+  --g-glass: rgba(44, 44, 46, .52); --g-glass-strong: rgba(58, 58, 60, .86);
+  --g-edge: rgba(255, 255, 255, .13); --g-hair: rgba(84, 84, 88, .55);
   --g-shadow: 0 10px 34px rgba(0, 0, 0, .45);
   --g-label: #fff; --g-label2: rgba(235, 235, 245, .62); --g-label3: rgba(235, 235, 245, .3);
-  --g-fill: rgba(118, 118, 128, .26); --g-sel: rgba(255, 255, 255, .2);
+  --g-fill: rgba(118, 118, 128, .24); --g-sel: rgba(255, 255, 255, .2);
   --c-kcal: #ff375f; --c-protein: #30d158; --c-carbs: #64d2ff; --c-fat: #ff9f0a; --c-weight: #7d7aff;
+  --c-over: #ff453a; --c-over-bg: rgba(255, 69, 58, .2);
 }
 
 .bt {
@@ -112,11 +116,21 @@ window.dash = (() => {
     radial-gradient(46% 30% at 40% 58%, var(--g-blob3), transparent 70%);
   filter: blur(20px);
 }
-.bt-in { max-width: 30rem; margin-inline: auto; display: flex; flex-direction: column; gap: 18px; }
+.bt-in { max-width: 30rem; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
 
 .bt-head { display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 2px; }
 .bt-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--g-label2); }
 .bt-title { margin: 0; font-family: var(--f-display); font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: .01em; }
+.bt-titlerow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bt-log {
+  display: inline-flex; align-items: center; gap: 5px; flex: none; text-decoration: none;
+  font: 600 15px/1 var(--f-text); color: #fff; background: var(--c-kcal);
+  padding: 10px 15px 10px 12px; border-radius: 999px; box-shadow: 0 6px 18px rgba(255, 45, 85, .3);
+  -webkit-tap-highlight-color: transparent; transition: transform 160ms ease, opacity 160ms ease;
+}
+.bt-log span { font-size: 17px; font-weight: 700; }
+.bt-log:active { transform: scale(.95); opacity: .85; }
+.bt-log:focus-visible { outline: 3px solid var(--c-carbs); outline-offset: 2px; }
 .bt-takeaway { margin: 2px 0 0; font-size: 15px; color: var(--g-label2); }
 .bt-takeaway span { color: var(--g-label); font-weight: 600; }
 
@@ -140,44 +154,70 @@ window.dash = (() => {
 .bt-daylabel { font-size: 15px; font-weight: 600; color: var(--g-label2); min-width: 3.6rem; text-align: center; }
 .bt button:focus-visible { outline: 3px solid var(--c-carbs); outline-offset: 2px; }
 
-.bt-today { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
-.bt-rings { width: 148px; height: 148px; }
-.bt-rings svg { display: block; width: 100%; height: 100%; }
-.bt-ringarc { transition: stroke-dashoffset 900ms cubic-bezier(.2, .8, .2, 1); }
-.bt-legend { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.bt-leg { display: flex; flex-direction: column; gap: 0; }
-.bt-leg .nm { font-size: 15px; font-weight: 600; }
-.bt-leg .num { font-family: var(--f-round); font-size: 22px; line-height: 26px; font-weight: 700; }
+/* Today: rings + one compact row per macro */
+#today { touch-action: pan-y; }
+.bt-today { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.bt-rings { width: 136px; height: 136px; }
+.bt-rings svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bt-ringarc, .bt-ringover { transition: stroke-dashoffset 900ms cubic-bezier(.2, .8, .2, 1); }
+.bt-legend { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.bt-leg { display: flex; flex-direction: column; min-width: 0; }
+.bt-leg .top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.bt-leg .nm { font-size: 13px; font-weight: 600; }
+.bt-leg .num { font-family: var(--f-round); font-size: 21px; line-height: 25px; font-weight: 700; white-space: nowrap; }
 .bt-leg .num .den { font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: 0; color: var(--g-label2); margin-left: 2px; }
-@media (max-width: 360px) { .bt-today { grid-template-columns: 1fr; justify-items: center; } .bt-legend { width: 100%; } }
+.bt-badge { font-size: 11px; line-height: 15px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; color: var(--g-label2); background: var(--g-fill); }
+.bt-badge.over { color: var(--c-over); background: var(--c-over-bg); }
+.bt-badge.done { color: var(--c-protein); background: transparent; padding-right: 0; }
+@media (max-width: 350px) { .bt-today { grid-template-columns: 1fr; justify-items: center; } .bt-legend { width: 100%; } }
+.bt-swipe-l { animation: bt-in-l 280ms cubic-bezier(.2, .8, .2, 1); }
+.bt-swipe-r { animation: bt-in-r 280ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes bt-in-l { from { opacity: 0; transform: translateX(28px); } }
+@keyframes bt-in-r { from { opacity: 0; transform: translateX(-28px); } }
 
-.bt-left { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.bt-pill { background: var(--g-fill); border-radius: 16px; padding: 10px 10px 9px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.bt-pill .k { font-size: 12px; font-weight: 600; color: var(--g-label2); }
-.bt-pill .v { font-family: var(--f-round); font-size: 19px; font-weight: 700; line-height: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bt-pill .v small { font-size: 12px; font-weight: 600; color: var(--g-label2); }
-.bt-pill .s { font-size: 11px; color: var(--g-label2); }
-@media (max-width: 400px) { .bt-left { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-.bt-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
-.bt-stat { display: flex; flex-direction: column; gap: 0; }
+/* Body */
+.bt-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bt-stat { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .bt-stat .k { font-size: 13px; font-weight: 600; color: var(--g-label2); }
-.bt-stat .v { font-family: var(--f-round); font-size: 28px; line-height: 34px; font-weight: 700; }
-.bt-stat .v small { font-size: 15px; font-weight: 600; color: var(--g-label2); margin-left: 2px; }
+.bt-stat .v { font-family: var(--f-round); font-size: 23px; line-height: 29px; font-weight: 700; white-space: nowrap; }
+.bt-stat .v small { font-size: 12px; font-weight: 600; color: var(--g-label2); margin-left: 2px; }
+.bt-stat .s { font-size: 12px; color: var(--g-label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bt-stat.accent .v { color: var(--c-weight); }
+.bt-comp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bt-mini { background: var(--g-fill); border-radius: 16px; padding: 9px 10px 8px; display: flex; flex-direction: column; min-width: 0; }
+.bt-mini .k { font-size: 12px; font-weight: 600; color: var(--g-label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-mini .v { font-family: var(--f-round); font-size: 17px; line-height: 23px; font-weight: 700; white-space: nowrap; }
+.bt-mini .v small { font-size: 11px; font-weight: 600; color: var(--g-label2); margin-left: 1px; }
+.bt-mini .s { font-size: 11px; color: var(--g-label2); white-space: nowrap; }
+@media (max-width: 340px) { .bt-comp { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bt-stat .v { font-size: 20px; } }
 
-.bt-seg { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--g-fill); border-radius: 999px; padding: 3px; }
+.bt-seg { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); background: var(--g-fill); border-radius: 999px; padding: 3px; }
 .bt-seg button {
   position: relative; z-index: 1; border: 0; background: transparent; color: var(--g-label);
   font: 600 13px/1 var(--f-text); padding: 9px 4px; border-radius: 999px; cursor: pointer; min-height: 34px;
 }
 .bt-seg .thumb {
-  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 4);
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n, 4));
   background: var(--g-sel); border-radius: 999px; box-shadow: 0 3px 10px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04);
   transition: transform 320ms cubic-bezier(.3, 1.3, .5, 1);
 }
+.bt-seg.sm { --n: 3; width: 150px; }
+.bt-seg.sm button { min-height: 28px; padding: 6px 4px; font-size: 12px; }
 
-.bt-chart { position: relative; min-height: 180px; }
+.bt-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px; scroll-padding-inline: 18px; -webkit-overflow-scrolling: touch; }
+.bt-chips::-webkit-scrollbar { display: none; }
+.bt-chips button {
+  flex: none; border: 0; border-radius: 999px; padding: 8px 13px; min-height: 32px; cursor: pointer;
+  font: 600 13px/1 var(--f-text); color: var(--g-label); background: var(--g-fill);
+  transition: background 200ms ease, color 200ms ease;
+}
+.bt-chips button[aria-pressed="true"] { background: var(--c-weight); color: #fff; }
+.bt-bsum { align-items: flex-end; }
+.bt-bsum .v { color: var(--c-weight); }
+.bt-mini.pick { cursor: pointer; transition: transform 160ms ease; -webkit-tap-highlight-color: transparent; }
+.bt-mini.pick:active { transform: scale(.96); }
+.bt-mini.pick.sel { box-shadow: inset 0 0 0 1.5px var(--c-weight); }
+.bt-chart { position: relative; min-height: 160px; }
 .bt-chart svg { display: block; overflow: visible; }
 .bt-chart text { fill: var(--g-label2); font-family: var(--f-text); font-size: 11px; }
 .bt-tip {
@@ -189,8 +229,17 @@ window.dash = (() => {
 .bt-tip .d { color: var(--g-label2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
 .bt-tip .v { font-family: var(--f-round); font-weight: 700; }
 
+/* 14-day summary */
+.bt-avg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bt-avg .bt-mini .v { font-size: 20px; line-height: 25px; }
+
+/* Meals */
 .bt-meals { display: flex; flex-direction: column; gap: 16px; }
-.bt-meal h3 { margin: 0 0 6px 2px; font-size: 13px; font-weight: 600; color: var(--g-label2); text-transform: uppercase; letter-spacing: .02em; }
+.bt-meal h3 { margin: 0 2px 6px; font-size: 13px; font-weight: 600; color: var(--g-label2); text-transform: uppercase; letter-spacing: .02em; display: flex; justify-content: space-between; gap: 8px; }
+.bt-meal h3 .p { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.bt-share { height: 4px; border-radius: 2px; background: var(--g-fill); margin: 0 2px 8px; overflow: hidden; }
+.bt-share i { display: block; height: 100%; border-radius: 2px; background: var(--c-kcal); transform-origin: left; animation: bt-grow 600ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes bt-grow { from { transform: scaleX(0); } }
 .bt-group { background: var(--g-fill); border-radius: 18px; overflow: hidden; }
 .bt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 11px 14px; position: relative; }
 .bt-row + .bt-row::before { content: ""; position: absolute; top: 0; left: 14px; right: 0; border-top: .5px solid var(--g-hair); }
@@ -200,17 +249,29 @@ window.dash = (() => {
 .bt-row .kc { font-family: var(--f-round); font-size: 15px; font-weight: 700; white-space: nowrap; }
 .bt-row .mc { font-size: 12px; color: var(--g-label2); white-space: nowrap; }
 .bt-row .mc b { font-weight: 600; }
+.bt-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 4px 0; border-top: .5px solid var(--g-hair); }
+.bt-total .k { font-size: 15px; font-weight: 600; }
+.bt-total .r { text-align: right; }
+.bt-total .kc { font-family: var(--f-round); font-size: 17px; font-weight: 700; display: block; }
+.bt-total .mc { font-size: 12px; color: var(--g-label2); white-space: nowrap; }
+.bt-total .mc b { font-weight: 600; }
 
 [data-dash-source-state=empty] { color: transparent; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
-@media (prefers-reduced-motion: reduce) { .bt-ringarc, .bt-seg .thumb { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .bt-ringarc, .bt-ringover, .bt-seg .thumb { transition: none; }
+  .bt-swipe-l, .bt-swipe-r, .bt-share i { animation: none; }
+}
 </style>
 
 <div class="bt">
 <div class="bt-in">
   <header class="bt-head" id="top">
     <span class="bt-eyebrow" id="eyebrow">Summary</span>
-    <h1 class="bt-title">Bulk Tracker</h1>
+    <div class="bt-titlerow">
+      <h1 class="bt-title">Bulk Tracker</h1>
+      <a class="bt-log" id="log-meal" href="https://claude.ai/code/project/chan_016RX7KoVBbhMoyhwzmqFHZ6" target="_blank" rel="noopener"><span aria-hidden="true">＋</span>Log Meal</a>
+    </div>
     <p class="bt-takeaway" id="takeaway" data-source="progress">—</p>
   </header>
 
@@ -223,11 +284,10 @@ window.dash = (() => {
         <button type="button" id="day-next" aria-label="Next day">›</button>
       </div>
     </div>
-    <div class="bt-today">
+    <div class="bt-today" id="today-body">
       <div class="bt-rings" id="rings" data-source="progress"></div>
       <div class="bt-legend" id="legend" data-source="progress"></div>
     </div>
-    <div class="bt-left" id="left" data-source="progress"></div>
   </section>
 
   <section class="bt-card" id="body">
@@ -235,27 +295,38 @@ window.dash = (() => {
       <h2>Body</h2>
       <span class="bt-note" id="weigh-date">—</span>
     </div>
-    <div class="bt-stats">
-      <div class="bt-stat accent"><span class="k">Weight</span><span class="v"><span id="w-now" data-source="weight_change" data-field="weight">—</span><small>kg</small></span></div>
-      <div class="bt-stat"><span class="k">Since start</span><span class="v"><span id="w-delta" data-source="weight_change" data-field="since_start">—</span><small>kg</small></span></div>
-      <div class="bt-stat"><span class="k">Body fat</span><span class="v"><span id="w-bf" data-source="body_log" data-field="body_fat_pct">—</span><small>%</small></span></div>
-      <div class="bt-stat"><span class="k">Lean mass</span><span class="v"><span id="w-lean" data-source="body_log" data-field="lean_kg">—</span><small>kg</small></span></div>
+    <div class="bt-hero">
+      <div class="bt-stat accent"><span class="k">Weight</span><span class="v"><span id="w-now" data-source="weight_change" data-field="weight">—</span><small>kg</small></span><span class="s" id="w-prev">—</span></div>
+      <div class="bt-stat"><span class="k">Trend</span><span class="v"><span id="w-rate" data-source="weight_rate" data-field="kg_per_week" data-row="0">—</span><small>kg/wk</small></span><span class="s" id="w-rate-s">—</span></div>
+      <div class="bt-stat"><span class="k">Since start</span><span class="v"><span id="w-delta" data-source="weight_change" data-field="since_start">—</span><small>kg</small></span><span class="s" id="w-start">—</span></div>
     </div>
-    <div class="bt-chart" id="weight-chart" data-source="body_log"></div>
-    <p class="bt-note">Morning weigh-ins before eating give the cleanest trend.</p>
+    <div class="bt-comp" id="comp" data-source="weight_change"></div>
+    <div class="bt-chips" id="bmetric" role="group" aria-label="Body metric"></div>
+    <div class="bt-cardhead bt-bsum">
+      <div class="bt-stat"><span class="k" id="bm-name">Weight</span><span class="v"><span id="bm-now" data-source="weight_change">—</span><small id="bm-unit">kg</small></span><span class="s" id="bm-chg">—</span></div>
+      <div class="bt-seg sm" id="range" role="group" aria-label="Range">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-range="30" aria-pressed="false">1M</button>
+        <button type="button" data-range="91" aria-pressed="true">3M</button>
+        <button type="button" data-range="0" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <div class="bt-chart" id="weight-chart" data-source="weight_change"></div>
+    <p class="bt-note">Dots are weigh-ins, the line is the smoothed trend. Tap a tile or pick a metric above to chart it. Morning weigh-ins give the cleanest trend.</p>
   </section>
 
   <section class="bt-card" id="history">
     <div class="bt-cardhead"><h2>Last 14 Days</h2></div>
-    <div class="bt-seg" role="group" aria-label="Metric">
+    <div class="bt-seg" id="metric" role="group" aria-label="Metric">
       <span class="thumb" aria-hidden="true"></span>
       <button type="button" data-metric="kcal" aria-pressed="true">Calories</button>
       <button type="button" data-metric="protein" aria-pressed="false">Protein</button>
       <button type="button" data-metric="carbs" aria-pressed="false">Carbs</button>
       <button type="button" data-metric="fat" aria-pressed="false">Fat</button>
     </div>
-    <div class="bt-chart" id="history-chart" data-source="daily targets"></div>
-    <p class="bt-note">Dashed line is your daily target. Tap a bar for the number.</p>
+    <div class="bt-avg" id="avg" data-source="averages"></div>
+    <div class="bt-chart" id="history-chart" data-source="daily targets averages"></div>
+    <p class="bt-note" id="history-note">Dashed line is your target, solid line your average. Tap a bar to open that day.</p>
   </section>
 
   <section class="bt-card" id="meals">
@@ -274,11 +345,12 @@ window.dash = (() => {
     { key: 'fat', name: 'Fat', unit: 'g' },
   ];
   window.BT_MACROS = MACROS;
+  const tokyoToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date());
 
   dash.calc('daily', {
     inputs: ['food_log'],
     title: 'Daily totals',
-    description: 'Food log summed per day, with days between logs filled as zero.',
+    description: 'Food log summed per day (Japan time) through today. Days with nothing logged are kept as zero with logged = false.',
     fn: (food_log) => {
       const by = new Map();
       for (const r of food_log) {
@@ -290,13 +362,12 @@ window.dash = (() => {
       const dates = [...by.keys()].sort();
       if (!dates.length) return [];
       const out = [];
-      // run through today (JST) so a new day shows up as zeros before anything is logged
-      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date());
+      const today = tokyoToday();
       const last = dates[dates.length - 1] > today ? dates[dates.length - 1] : today;
       for (let d = new Date(dates[0] + 'T00:00:00Z'); d <= new Date(last + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) {
         const k = d.toISOString().slice(0, 10);
         const t = by.get(k) || { date: k, kcal: 0, protein: 0, carbs: 0, fat: 0 };
-        out.push({ date: k, kcal: Math.round(t.kcal), protein: Math.round(t.protein * 10) / 10, carbs: Math.round(t.carbs * 10) / 10, fat: Math.round(t.fat * 10) / 10 });
+        out.push({ date: k, logged: by.has(k), kcal: Math.round(t.kcal), protein: Math.round(t.protein * 10) / 10, carbs: Math.round(t.carbs * 10) / 10, fat: Math.round(t.fat * 10) / 10 });
       }
       return out;
     },
@@ -305,26 +376,93 @@ window.dash = (() => {
   dash.calc('progress', {
     inputs: ['daily', 'targets'],
     title: 'Day vs target',
-    description: 'Each day and macro: eaten, target, amount left and percent of target.',
+    description: 'Each day and macro: eaten, target, amount left (negative means over) and percent of target.',
     fn: (daily, targets) => {
       const t = targets[0] || {};
       const rows = [];
       for (const d of daily) for (const m of ['kcal', 'protein', 'carbs', 'fat']) {
         const target = Number(t[m]);
-        rows.push({ date: d.date, macro: m, eaten: d[m], target, left: Math.round((target - d[m]) * 10) / 10, pct: target ? d[m] / target : 0 });
+        rows.push({ date: d.date, logged: d.logged, macro: m, eaten: d[m], target, left: Math.round((target - d[m]) * 10) / 10, pct: target ? d[m] / target : 0 });
       }
       return rows;
     },
   });
 
+  dash.calc('averages', {
+    inputs: ['daily', 'targets'],
+    title: '14-day averages',
+    description: 'Average per macro over the last 14 finished days (today and days with nothing logged are skipped), and how many of those days were on target: calories and carbs within 10% of target, protein at least 95%, fat at most 105%.',
+    fn: (daily, targets) => {
+      const t = targets[0] || {};
+      const today = tokyoToday();
+      const days = daily.filter((d) => d.date < today).slice(-14).filter((d) => d.logged);
+      const ok = { kcal: (v, g) => Math.abs(v - g) <= g * 0.1, carbs: (v, g) => Math.abs(v - g) <= g * 0.1, protein: (v, g) => v >= g * 0.95, fat: (v, g) => v <= g * 1.05 };
+      return ['kcal', 'protein', 'carbs', 'fat'].map((m) => {
+        const target = Number(t[m]);
+        const avg = days.length ? days.reduce((s, d) => s + d[m], 0) / days.length : 0;
+        return { macro: m, avg: m === 'kcal' ? Math.round(avg) : Math.round(avg * 10) / 10, target, pct: target ? Math.round((avg / target) * 100) / 100 : 0,
+          on_target: days.filter((d) => ok[m](d[m], target)).length, days: days.length };
+      });
+    },
+  });
+
+  const BODY = [
+    { key: 'weight', name: 'Weight', unit: 'kg', f: '.1f' },
+    { key: 'body_fat_pct', name: 'Body fat', unit: '%', f: '.1f' },
+    { key: 'muscle_kg', name: 'Muscle', unit: 'kg', f: '.1f' },
+    { key: 'lean_kg', name: 'Lean mass', unit: 'kg', f: '.1f' },
+    { key: 'skeletal_muscle_pct', name: 'Skeletal muscle', unit: '%', f: '.1f' },
+    { key: 'subcut_fat_pct', name: 'Subcutaneous fat', unit: '%', f: '.1f' },
+    { key: 'visceral_fat', name: 'Visceral fat', unit: '', f: '.0f' },
+    { key: 'body_water_pct', name: 'Body water', unit: '%', f: '.1f' },
+    { key: 'bmr', name: 'BMR', unit: 'kcal', f: ',.0f' },
+    { key: 'bone_kg', name: 'Bone', unit: 'kg', f: '.2f' },
+    { key: 'protein_pct', name: 'Protein', unit: '%', f: '.1f' },
+    { key: 'bmi', name: 'BMI', unit: '', f: '.1f' },
+    { key: 'body_age', name: 'Body age', unit: 'yrs', f: '.0f' },
+  ];
+  window.BT_BODY = BODY;
+
   dash.calc('weight_change', {
     inputs: ['body_log'],
-    title: 'Weight change',
-    description: 'Each weigh-in with its change from the first weigh-in.',
+    title: 'Weigh-ins',
+    description: 'Each weigh-in with every scale metric, its change from the previous weigh-in (d_<metric>), weight change since the first weigh-in, and a smoothed trend per metric (trend_<metric>: time-weighted moving average with about one week of memory).',
     fn: (body_log) => {
-      const rows = [...body_log].sort((a, b) => a.date.localeCompare(b.date));
+      const rows = [...body_log].filter((r) => r.weight != null).sort((a, b) => a.date.localeCompare(b.date));
       const first = rows.length ? Number(rows[0].weight) : 0;
-      return rows.map((r) => ({ date: r.date, weight: Number(r.weight), since_start: Math.round((Number(r.weight) - first) * 100) / 100 }));
+      const r2 = (v) => Math.round(v * 100) / 100;
+      const trend = {}, seen = {};
+      return rows.map((r, i) => {
+        const t = Date.parse(r.date + 'T00:00:00Z');
+        const p = rows[i - 1] || {};
+        const out = { date: r.date, since_start: r2(Number(r.weight) - first) };
+        for (const { key } of BODY) {
+          const v = r[key] == null || r[key] === '' ? null : Number(r[key]);
+          out[key] = v;
+          out['d_' + key] = v == null || p[key] == null || p[key] === '' ? null : r2(v - Number(p[key]));
+          if (v != null) {
+            trend[key] = trend[key] == null ? v : trend[key] + (1 - Math.exp(-(t - seen[key]) / (7 * 864e5))) * (v - trend[key]);
+            seen[key] = t;
+          }
+          out['trend_' + key] = v == null ? null : r2(trend[key]);
+        }
+        return out;
+      });
+    },
+  });
+
+  dash.calc('weight_rate', {
+    inputs: ['weight_change'],
+    title: 'Weekly rate',
+    description: 'Least-squares slope of the weigh-ins over the 28 days up to the latest one, in kg per week (needs 3 weigh-ins).',
+    fn: (weight_change) => {
+      if (!weight_change.length) return [];
+      const lastT = Date.parse(weight_change[weight_change.length - 1].date + 'T00:00:00Z');
+      const pts = weight_change.map((r) => ({ x: (Date.parse(r.date + 'T00:00:00Z') - lastT) / 864e5, y: r.weight })).filter((p) => p.x >= -28);
+      if (pts.length < 3) return [{ kg_per_week: null, n: pts.length, days: 28 }];
+      const mx = pts.reduce((s, p) => s + p.x, 0) / pts.length, my = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      const sxx = pts.reduce((s, p) => s + (p.x - mx) ** 2, 0), sxy = pts.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0);
+      return [{ kg_per_week: sxx ? Math.round((sxy / sxx) * 7 * 100) / 100 : null, n: pts.length, days: 28 }];
     },
   });
 })();
@@ -338,18 +476,23 @@ window.dash = (() => {
   const fmt0 = d3.format(',.0f');
   const fmt1 = (v) => (Math.abs(v - Math.round(v)) < 0.05 ? fmt0(v) : d3.format(',.1f')(v));
   const fmtV = (m, v) => (m === 'kcal' ? fmt0(v) : fmt1(v));
+  const unitOf = (m) => (m === 'kcal' ? ' kcal' : ' g');
+  const signed = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
   const dayFmt = d3.utcFormat('%a, %b %-d');
   const longFmt = d3.utcFormat('%A, %B %-d');
   const shortFmt = d3.utcFormat('%b %-d');
+  const md = d3.utcFormat('%-m/%-d');
   const parse = (s) => new Date(s + 'T00:00:00Z');
   const tokyoToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date());
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mark = (el, source, field, where) => { el.setAttribute('data-source', source); el.setAttribute('data-field', field); if (where) el.setAttribute('data-where', where); return el; };
   const span = (cls, text) => { const s = document.createElement('span'); if (cls) s.className = cls; if (text != null) s.textContent = text; return s; };
 
   let day = null;
   let shownToday = null;  // jump back to today whenever the JST date changes
   let metric = 'kcal';
-  const ringState = {};
+  let range = 91;
+  let swipeDir = 0;
 
   const relLabel = (d) => {
     const t = tokyoToday();
@@ -359,20 +502,23 @@ window.dash = (() => {
     return dayFmt(parse(d));
   };
 
-  // ---------- Rings ----------
+  // ---------- Rings (a second lap shows anything over target) ----------
   function drawRings(rowOf) {
     const box = $('rings');
     let svg = box.querySelector('svg');
-    const S = 148, SW = 14, GAP = 3;
+    const S = 136, SW = 13, GAP = 3;
     if (!svg) {
       svg = d3.create('svg').attr('viewBox', `0 0 ${S} ${S}`).attr('role', 'img').node();
+      const f = d3.select(svg).append('defs').append('filter').attr('id', 'bt-lap').attr('x', '-30%').attr('y', '-30%').attr('width', '160%').attr('height', '160%');
+      f.append('feDropShadow').attr('dx', 0).attr('dy', 0).attr('stdDeviation', 1.6).attr('flood-color', '#000').attr('flood-opacity', .55);
       const g = d3.select(svg).append('g').attr('transform', `rotate(-90 ${S / 2} ${S / 2})`);
       MACROS.forEach((m, i) => {
         const r = S / 2 - SW / 2 - i * (SW + GAP);
         const C = 2 * Math.PI * r;
-        g.append('circle').attr('cx', S / 2).attr('cy', S / 2).attr('r', r).attr('fill', 'none').attr('stroke-width', SW).style('stroke', COLOR[m.key]).style('opacity', .2);
-        g.append('circle').attr('class', 'bt-ringarc').attr('data-k', m.key).attr('cx', S / 2).attr('cy', S / 2).attr('r', r).attr('fill', 'none')
-          .attr('stroke-width', SW).attr('stroke-linecap', 'round').attr('stroke-dasharray', C).attr('stroke-dashoffset', C).style('stroke', COLOR[m.key]);
+        const ring = (cls) => g.append('circle').attr('class', cls).attr('data-k', m.key).attr('cx', S / 2).attr('cy', S / 2).attr('r', r).attr('fill', 'none').attr('stroke-width', SW).style('stroke', COLOR[m.key]);
+        ring('').style('opacity', .2);
+        ring('bt-ringarc').attr('stroke-linecap', 'round').attr('stroke-dasharray', C).attr('stroke-dashoffset', C);
+        ring('bt-ringover').attr('stroke-linecap', 'round').attr('stroke-dasharray', C).attr('stroke-dashoffset', C).attr('filter', 'url(#bt-lap)').style('opacity', 0);
       });
       box.append(svg);
     }
@@ -382,9 +528,13 @@ window.dash = (() => {
       svg.querySelectorAll('.bt-ringarc').forEach((c) => {
         const C = Number(c.getAttribute('stroke-dasharray'));
         const p = Math.max(0, Math.min(1, rowOf(c.dataset.k).pct));
-        // a tiny visible dot at 0 like Apple's rings
-        c.setAttribute('stroke-dashoffset', p === 0 ? C - 0.01 : C * (1 - p));
-        ringState[c.dataset.k] = p;
+        c.setAttribute('stroke-dashoffset', p === 0 ? C - 0.01 : C * (1 - p));  // a tiny dot at 0, like Apple's rings
+      });
+      svg.querySelectorAll('.bt-ringover').forEach((c) => {
+        const C = Number(c.getAttribute('stroke-dasharray'));
+        const extra = Math.max(0, Math.min(0.999, rowOf(c.dataset.k).pct - 1));
+        c.style.opacity = extra > 0 ? 1 : 0;
+        c.setAttribute('stroke-dashoffset', extra > 0 ? C * (1 - extra) : C);
       });
     }));
   }
@@ -407,55 +557,58 @@ window.dash = (() => {
 
     const legend = $('legend');
     legend.replaceChildren();
-    const left = $('left');
-    left.replaceChildren();
     for (const m of MACROS) {
       const r = rowOf(m.key);
       const where = `date=${day}&macro=${m.key}`;
       const leg = span('bt-leg');
+      const top = span('top');
       const nm = span('nm', m.name); nm.style.color = COLOR[m.key];
+      const badge = span('bt-badge');
+      if (r.left < 0) { badge.classList.add('over'); badge.append('+', mark(span('', fmtV(m.key, -r.left)), 'progress', 'left', where), unitOf(m.key), ' over'); }
+      else if (r.left === 0 || (m.key === 'protein' && r.pct >= 0.995)) { badge.classList.add('done'); badge.textContent = '✓ Hit'; }
+      else badge.append(mark(span('', fmtV(m.key, r.left)), 'progress', 'left', where), ' left');
+      top.append(nm, badge);
       const num = span('num'); num.style.color = COLOR[m.key];
       const den = span('den');
-      den.append('/', mark(span('', fmtV(m.key, r.target)), 'progress', 'target', where), m.key === 'kcal' ? ' kcal' : ' g');
+      den.append('/', mark(span('', fmtV(m.key, r.target)), 'progress', 'target', where), unitOf(m.key));
       num.append(mark(span('', fmtV(m.key, r.eaten)), 'progress', 'eaten', where), den);
-      leg.append(nm, num);
+      leg.append(top, num);
       legend.append(leg);
-
-      const pill = span('bt-pill');
-      const over = r.left < 0;
-      pill.append(span('k', over ? `${m.name} over` : `${m.name} left`));
-      const v = span('v');
-      v.append(mark(span('', fmtV(m.key, Math.abs(r.left))), 'progress', 'left', where));
-      const un = document.createElement('small'); un.textContent = m.key === 'kcal' ? ' kcal' : ' g';
-      v.append(un);
-      const s = span('s');
-      s.append(mark(span('', d3.format('.0%')(r.pct)), 'progress', 'pct', where), ' of target');
-      pill.append(v, s);
-      left.append(pill);
+    }
+    if (swipeDir && !reduceMotion()) {
+      const body = $('today-body');
+      body.classList.remove('bt-swipe-l', 'bt-swipe-r'); void body.offsetWidth;
+      body.classList.add(swipeDir > 0 ? 'bt-swipe-l' : 'bt-swipe-r');
     }
 
     const tk = rowOf('kcal'), tp = rowOf('protein');
     const ta = $('takeaway');
     const m2 = (k, r) => mark(span('', fmtV(k, Math.abs(r.left))), 'progress', 'left', `date=${day}&macro=${k}`);
     ta.replaceChildren(`${relLabel(day)}: `);
+    if (!tk.logged && day !== tokyoToday()) { ta.append('nothing logged.'); return; }
     if (tk.left > 0) ta.append(m2('kcal', tk), ' kcal and '); else ta.append('calories hit, ');
     if (tp.left > 0) ta.append(m2('protein', tp), ' g protein to go.'); else ta.append('protein hit.');
   }
 
   // ---------- Meals ----------
-  function drawMeals(food) {
+  function drawMeals(food, dailyRow) {
     const list = $('meal-list');
     list.replaceChildren();
     const rows = food.filter((r) => r.date === day);
     $('meals-title').textContent = day === tokyoToday() ? 'Meals Today' : `Meals, ${shortFmt(parse(day))}`;
-    if (!rows.length) { const p = document.createElement('p'); p.className = 'bt-note'; p.textContent = 'Nothing logged yet.'; list.append(p); return; }
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'bt-note'; p.textContent = day === tokyoToday() ? 'Nothing logged yet.' : 'Nothing logged for this day.'; list.append(p); return; }
+    const total = d3.sum(rows, (r) => r.kcal) || 1;
     const order = ['Breakfast', 'Lunch', 'Dinner', 'Snack', 'Supplement'];
     const rank = (k) => (order.indexOf(k) < 0 ? 99 : order.indexOf(k));
     const groups = d3.groups(rows, (r) => r.meal).sort((a, b) => rank(a[0]) - rank(b[0]));
     for (const [meal, items] of groups) {
+      const kc = d3.sum(items, (r) => r.kcal);
       const sec = span('bt-meal'); sec.style.display = 'block';
       const h = document.createElement('h3');
-      h.textContent = `${meal} · ${fmt0(d3.sum(items, (r) => r.kcal))} kcal`;
+      h.append(span('', meal), span('p', `${fmt0(kc)} kcal · ${Math.round((kc / total) * 100)}%`));
+      const bar = span('bt-share'); bar.style.display = 'block';
+      const fill = document.createElement('i'); fill.style.width = `${Math.max(0, Math.min(100, (kc / total) * 100))}%`;
+      bar.append(fill);
       const grp = span('bt-group'); grp.style.display = 'block';
       for (const r of items) {
         const row = span('bt-row');
@@ -464,22 +617,32 @@ window.dash = (() => {
         const am = span('a', r.amount); am.style.display = 'block';
         a.append(f, am);
         const n = span('r');
-        const kc = span('kc', `${fmt0(r.kcal)} kcal`); kc.style.display = 'block';
+        const k = span('kc', `${fmt0(r.kcal)} kcal`); k.style.display = 'block';
         const mc = span('mc'); mc.style.display = 'block';
-        for (const [k, lbl] of [['protein', 'P'], ['carbs', 'C'], ['fat', 'F']]) {
-          const b = document.createElement('b'); b.textContent = lbl; b.style.color = COLOR[k];
-          mc.append(b, ` ${fmt1(r[k])}  `);
+        for (const [key, lbl] of [['protein', 'P'], ['carbs', 'C'], ['fat', 'F']]) {
+          const b = document.createElement('b'); b.textContent = lbl; b.style.color = COLOR[key];
+          mc.append(b, ` ${fmt1(r[key])}  `);
         }
-        n.append(kc, mc);
+        n.append(k, mc);
         row.append(a, n);
         grp.append(row);
       }
-      sec.append(h, grp);
+      sec.append(h, bar, grp);
       list.append(sec);
     }
-    if (!rows.length) {
-      const p = document.createElement('p'); p.className = 'bt-note'; p.textContent = 'Nothing logged for this day.';
-      list.append(p);
+    if (dailyRow) {
+      const where = `date=${day}`;
+      const tot = span('bt-total');
+      const r = span('r');
+      const k = span('kc'); k.append(mark(span('', fmt0(dailyRow.kcal)), 'daily', 'kcal', where), ' kcal');
+      const mc = span('mc');
+      for (const [key, lbl] of [['protein', 'P'], ['carbs', 'C'], ['fat', 'F']]) {
+        const b = document.createElement('b'); b.textContent = lbl; b.style.color = COLOR[key];
+        mc.append(b, ' ', mark(span('', fmt1(dailyRow[key])), 'daily', key, where), '  ');
+      }
+      r.append(k, mc);
+      tot.append(span('k', 'Day total'), r);
+      list.append(tot);
     }
   }
 
@@ -503,80 +666,218 @@ window.dash = (() => {
   const fixAxis = (g) => g.attr('font-size', null).attr('font-family', null)
     .call((s) => s.select('.domain').remove()).call((s) => s.selectAll('.tick line').remove());
 
+  // Date ticks spaced evenly and never closer than minGap pixels.
+  function dateTicks(x, minGap) {
+    const [a, b] = x.domain();
+    const px = Math.abs(x.range()[1] - x.range()[0]);
+    const days = Math.max(1, d3.utcDay.count(a, b));
+    const maxN = Math.max(2, Math.floor(px / minGap));
+    const step = [1, 2, 3, 7, 14, 28, 56, 91].find((s) => days / s < maxN) || Math.ceil(days / maxN);
+    const out = [];
+    for (let t = b; t >= a; t = d3.utcDay.offset(t, -step)) out.unshift(t);  // anchor on the latest day
+    return out;
+  }
+
+  // ---------- 14-day averages ----------
+  function drawAverages(avg) {
+    const box = $('avg');
+    box.replaceChildren();
+    const r = avg.find((x) => x.macro === metric);
+    const i = avg.indexOf(r);
+    const m = MACROS.find((x) => x.key === metric);
+    const a = span('bt-mini');
+    a.append(span('k', 'Daily average'));
+    const v = span('v'); v.style.color = COLOR[metric];
+    v.append(mark(span('', r.days ? fmtV(metric, r.avg) : '—'), 'averages', 'avg', `macro=${metric}`));
+    const u = document.createElement('small'); u.textContent = unitOf(metric); v.append(u);
+    const s = span('s');
+    if (r.days) s.append(mark(span('', d3.format('.0%')(r.pct)), 'averages', 'pct', `macro=${metric}`), ` of ${fmtV(metric, r.target)}${unitOf(metric)}`);
+    else s.textContent = 'No finished days yet';
+    a.append(v, s);
+    const b = span('bt-mini');
+    b.append(span('k', 'Days on target'));
+    const v2 = span('v');
+    v2.append(mark(span('', String(r.on_target)), 'averages', 'on_target', `macro=${metric}`));
+    const u2 = document.createElement('small'); u2.append(' / ', mark(span('', String(r.days)), 'averages', 'days', `macro=${metric}`)); v2.append(u2);
+    const rule = { kcal: 'within 10% of target', carbs: 'within 10% of target', protein: 'at least 95% of target', fat: 'at or under target' }[metric];
+    b.append(v2, span('s', rule));
+    box.append(a, b);
+    box.dataset.row = String(i);
+    void m;
+  }
+
   // ---------- History bars ----------
-  function drawHistory(daily, targets) {
+  let historyDrawn = false, lastMetric = null;
+  function drawHistory(daily, targets, avg) {
     const box = $('history-chart');
     box.querySelector('svg')?.remove();
-    const W = box.clientWidth || 320, H = 180;
+    const W = box.clientWidth || 320, H = 176;
     const rows = daily.slice(-14);
     const target = Number(targets[0][metric]);
+    const av = avg.find((x) => x.macro === metric);
     const m = MACROS.find((x) => x.key === metric);
     const ymax = Math.max(target * 1.15, d3.max(rows, (r) => r[metric]) || 0);
     const y = d3.scaleLinear([0, ymax], [H - 22, 8]).nice();
     const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${m.name} per day, last 14 days`);
     svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', 0).attr('x2', W).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--g-hair)').attr('fill', 'none');
     const yAxis = svg.append('g').call(d3.axisRight(y).ticks(4).tickFormat(d3.format('~s'))).call(fixAxis);
-    let right = 0; yAxis.selectAll('text').each(function () { right = Math.max(right, this.getComputedTextLength()); });
+    let right = 0; yAxis.selectAll('text').each(function () { right = Math.max(right, this.textContent.length * 6.6); });  // svg is not in the page yet, so estimate label width
     yAxis.attr('transform', `translate(${W - right - 6},0)`).selectAll('text').attr('x', 4).attr('dy', '-0.35em');
     const x = d3.scaleBand(rows.map((r) => r.date), [0, W - right - 12]).padding(0.3);
     const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - right) / 44)));
-    svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.date).filter((_, i) => (rows.length - 1 - i) % every === 0)).tickFormat((d) => d3.utcFormat('%-m/%-d')(parse(d)))).call(fixAxis);
+    svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.date).filter((_, i) => (rows.length - 1 - i) % every === 0)).tickFormat((d) => md(parse(d)))).call(fixAxis);
     const bw = Math.min(28, x.bandwidth());
     const tip = tipFor(box);
+    const today = tokyoToday();
+    const show = (d) => tip.show(x(d.date) + x.bandwidth() / 2, d.logged ? y(d[metric]) : y(0) - 8, dayFmt(parse(d.date)),
+      d.logged ? `${fmtV(metric, d[metric])} / ${fmtV(metric, target)} ${m.unit}` : (d.date === today ? 'Nothing logged yet' : 'Not logged'));
+    const pick = (ev, d) => { show(d); if (d.date !== day) { swipeDir = d.date > day ? 1 : -1; day = d.date; redraw(true); show(d); } };
+    // a hit area per day so empty days can be tapped too
     svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (d) => x(d.date) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', 0).attr('height', H - 20)
+      .attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('click', pick).on('pointerenter', (ev, d) => { if (ev.pointerType === 'mouse') show(d); }).on('pointerleave', () => tip.hide());
+    const logged = rows.filter((d) => d.logged);
+    const animate = !reduceMotion() && (!historyDrawn || lastMetric !== metric);
+    const bars = svg.append('g').style('pointer-events', 'none').selectAll('rect').data(logged).join('rect')
       .attr('x', (d) => x(d.date) + (x.bandwidth() - bw) / 2).attr('width', bw)
-      .attr('y', (d) => y(d[metric])).attr('height', (d) => Math.max(0, y(0) - y(d[metric])))
-      .attr('rx', Math.min(8, bw / 2)).style('fill', COLOR[metric]).style('opacity', (d) => (d.date === day ? 1 : 0.55))
-      .style('cursor', 'pointer')
-      .on('pointerenter click', (ev, d) => tip.show(x(d.date) + x.bandwidth() / 2, y(d[metric]), dayFmt(parse(d.date)), `${fmtV(metric, d[metric])} / ${fmtV(metric, target)} ${m.unit}`))
-      .on('pointerleave', () => tip.hide());
-    svg.append('line').attr('x1', 0).attr('x2', W - right - 8).attr('y1', y(target)).attr('y2', y(target)).style('stroke', COLOR[metric]).attr('stroke-width', 1.5).attr('stroke-dasharray', '3 4').attr('fill', 'none');
+      .attr('rx', (d) => Math.min(8, bw / 2, Math.max(1, (y(0) - y(d[metric])) / 2))).style('fill', COLOR[metric]).style('opacity', (d) => (d.date === day ? 1 : 0.5))
+      .attr('y', y(0)).attr('height', 0);
+    (animate ? bars.transition().duration(550).delay((d, i) => i * 18).ease(d3.easeCubicOut) : bars)
+      .attr('y', (d) => y(d[metric])).attr('height', (d) => Math.max(0, y(0) - y(d[metric])));
+    // days with nothing logged: a hollow stub instead of a zero bar
+    svg.append('g').style('pointer-events', 'none').selectAll('rect').data(rows.filter((d) => !d.logged)).join('rect')
+      .attr('x', (d) => x(d.date) + (x.bandwidth() - bw) / 2 + 1).attr('width', Math.max(0, bw - 2)).attr('y', y(0) - 9).attr('height', 8)
+      .attr('rx', 4).attr('fill', 'none').style('stroke', 'var(--g-label3)').attr('stroke-dasharray', '2 2')
+      .style('opacity', (d) => (d.date === day ? 1 : 0.7));
+    svg.append('line').attr('x1', 0).attr('x2', W - right - 8).attr('y1', y(target)).attr('y2', y(target)).style('stroke', COLOR[metric]).attr('stroke-width', 1.5).attr('stroke-dasharray', '3 4').attr('fill', 'none').style('pointer-events', 'none');
+    if (av && av.days) svg.append('line').attr('x1', 0).attr('x2', W - right - 8).attr('y1', y(av.avg)).attr('y2', y(av.avg)).style('stroke', 'var(--g-label)').style('opacity', .55).attr('stroke-width', 1.5).attr('fill', 'none').style('pointer-events', 'none');
     box.prepend(svg.node());
+    historyDrawn = true; lastMetric = metric;
   }
 
-  // ---------- Weight line ----------
-  function drawWeight(wc) {
+  // ---------- Body metric chart ----------
+  const BODY = window.BT_BODY;
+  let bmetric = 'weight';
+  const bdef = () => BODY.find((b) => b.key === bmetric);
+  const bfmt = (b) => (b.key === 'bmr' ? fmt0 : d3.format(b.f));
+  function drawBodyChart(wc) {
+    const b = bdef(), key = b.key, tkey = 'trend_' + key, fm = bfmt(b);
     const box = $('weight-chart');
     box.querySelector('svg')?.remove();
-    const W = box.clientWidth || 320, H = 160;
-    const rows = wc.map((r) => ({ ...r, d: parse(r.date) }));
-    const ext = d3.extent(rows, (r) => r.weight);
-    const pad = Math.max(0.5, (ext[1] - ext[0]) * 0.25);
+    const W = box.clientWidth || 320, H = 170;
+    const all = wc.filter((r) => r[key] != null).map((r) => ({ ...r, d: parse(r.date) }));
+    if (!all.length) return;
+    const lastD = all[all.length - 1].d;
+    const from = range ? d3.utcDay.offset(lastD, -range) : all[0].d;
+    let rows = all.filter((r) => r.d >= from);
+    if (rows.length < 2) rows = all.slice(-2);
+
+    // summary above the chart: latest value and change across the range shown
+    const lw = all[all.length - 1], fw = rows[0];
+    $('bm-name').textContent = b.name;
+    const now = $('bm-now');
+    now.textContent = fm(lw[key]);
+    now.setAttribute('data-field', key); now.setAttribute('data-where', `date=${lw.date}`);
+    $('bm-unit').textContent = b.unit ? ` ${b.unit}` : '';
+    const chg = lw[key] - fw[key];
+    $('bm-chg').textContent = rows.length > 1 ? `${signed(Math.round(chg * 100) / 100, b.f === '.0f' ? fmt0 : b.f === '.2f' ? d3.format('.2f') : d3.format('.1f'))}${b.unit && b.unit !== '%' ? ' ' + b.unit : b.unit}${range === 30 ? ' in 1 month' : range === 91 ? ' in 3 months' : ' since ' + md(all[0].d)}` : ' ';
+
+    const ys = rows.flatMap((r) => [r[key], r[tkey]]);
+    const ext = d3.extent(ys);
+    const minPad = { weight: 0.4, bmr: 5, visceral_fat: 1, body_age: 1, bone_kg: 0.03 }[key] ?? 0.3;
+    const pad = Math.max(minPad, (ext[1] - ext[0]) * 0.18);
     const y = d3.scaleLinear([ext[0] - pad, ext[1] + pad], [H - 22, 10]).nice();
     let xd = d3.extent(rows, (r) => r.d);
     if (+xd[0] === +xd[1]) xd = [d3.utcDay.offset(xd[0], -1), d3.utcDay.offset(xd[1], 1)];
-    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Weight over time');
+    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${b.name} and trend over time`);
     svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', 0).attr('x2', W).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--g-hair)').attr('fill', 'none');
-    const yAxis = svg.append('g').call(d3.axisRight(y).ticks(4).tickFormat(d3.format('.1f'))).call(fixAxis);
-    let right = 0; yAxis.selectAll('text').each(function () { right = Math.max(right, this.getComputedTextLength()); });
+    const tf = ['bmr', 'visceral_fat', 'body_age'].includes(key) ? d3.format(',.0f') : key === 'bone_kg' ? d3.format('.2f') : d3.format('.1f');
+    const yAxis = svg.append('g').call(d3.axisRight(y).ticks(4).tickFormat(tf)).call(fixAxis);
+    let right = 0; yAxis.selectAll('text').each(function () { right = Math.max(right, this.textContent.length * 6.6); });  // svg is not in the page yet, so estimate label width
     yAxis.attr('transform', `translate(${W - right - 6},0)`).selectAll('text').attr('x', 4).attr('dy', '-0.35em');
     const x = d3.scaleUtc(xd, [14, W - right - 22]);
-    const span_ = d3.utcDay.count(xd[0], xd[1]);
-    svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(Math.min(span_, Math.max(2, Math.floor((W - right) / 60)))).tickFormat(d3.utcFormat('%-m/%-d'))).call(fixAxis);
-    const gid = 'wgrad';
+    svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(dateTicks(x, 46)).tickFormat(md)).call(fixAxis);
+    const gid = 'bt-wgrad';
     const grad = svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-    [[0, .3], [.5, .1], [1, 0]].forEach(([o, a]) => grad.append('stop').attr('offset', o).style('stop-color', 'var(--c-weight)').style('stop-opacity', a));
-    if (rows.length > 1) svg.append('path').datum(rows).attr('d', d3.area((r) => x(r.d), y.range()[0], (r) => y(r.weight))).attr('fill', `url(#${gid})`);
-    svg.append('path').datum(rows).attr('d', d3.line((r) => x(r.d), (r) => y(r.weight))).attr('fill', 'none').style('stroke', 'var(--c-weight)').attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    [[0, .28], [.6, .08], [1, 0]].forEach(([o, a]) => grad.append('stop').attr('offset', o).style('stop-color', 'var(--c-weight)').style('stop-opacity', a));
+    const curve = d3.curveMonotoneX;
+    svg.append('path').datum(rows).attr('d', d3.area((r) => x(r.d), y.range()[0], (r) => y(r[tkey])).curve(curve)).attr('fill', `url(#${gid})`);
+    const line = svg.append('path').datum(rows).attr('d', d3.line((r) => x(r.d), (r) => y(r[tkey])).curve(curve)).attr('fill', 'none')
+      .style('stroke', 'var(--c-weight)').attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    if (!reduceMotion()) {
+      const L = line.node().getTotalLength ? line.node().getTotalLength() : 0;
+      if (L) line.attr('stroke-dasharray', `${L} ${L}`).attr('stroke-dashoffset', L).transition().duration(800).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0).on('end', function () { this.removeAttribute('stroke-dasharray'); });
+    }
     const tip = tipFor(box);
-    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r.weight))
-      .attr('r', (r, i) => (i === rows.length - 1 ? 6 : 4)).style('fill', 'var(--c-weight)').style('stroke', 'var(--g-canvas)').attr('stroke-width', 2).style('cursor', 'pointer')
-      .on('pointerenter click', (ev, r) => tip.show(x(r.d), y(r.weight), dayFmt(r.d), `${d3.format('.2f')(r.weight)} kg`))
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r[key]))
+      .attr('r', (r, i) => (i === rows.length - 1 ? 5.5 : 3.5)).style('fill', 'var(--c-weight)').style('opacity', (r, i) => (i === rows.length - 1 ? 1 : 0.6))
+      .style('stroke', 'var(--g-canvas)').attr('stroke-width', 1.5);
+    const vfmt = key === 'weight' ? d3.format('.2f') : fm;
+    // wide invisible targets so dots are easy to tap
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r[key])).attr('r', 14)
+      .attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('pointerenter click', (ev, r) => tip.show(x(r.d), y(r[key]), dayFmt(r.d), `${vfmt(r[key])}${b.unit ? ' ' + b.unit : ''} · trend ${fm(r[tkey])}`))
       .on('pointerleave', () => tip.hide());
     box.prepend(svg.node());
   }
 
+  function drawChips() {
+    const root = $('bmetric');
+    if (!root.childElementCount) {
+      for (const b of BODY) {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = b.name; btn.dataset.k = b.key;
+        btn.addEventListener('click', () => pickBody(b.key));
+        root.append(btn);
+      }
+    }
+    for (const btn of root.children) btn.setAttribute('aria-pressed', String(btn.dataset.k === bmetric));
+  }
+  function pickBody(k) {
+    bmetric = k;
+    const btn = $('bmetric').querySelector(`[data-k="${k}"]`);
+    if (btn) btn.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    redraw();
+  }
+
   // ---------- Body stats ----------
-  function drawBody(body, wc) {
-    const last = [...body].sort((a, b) => a.date.localeCompare(b.date)).pop();
+  function drawBody(wc, rate) {
     const lw = wc[wc.length - 1];
-    $('weigh-date').textContent = `Weighed ${shortFmt(parse(last.date))}`;
+    const prev = wc[wc.length - 2];
+    const where = `date=${lw.date}`;
+    $('weigh-date').textContent = `Weighed ${shortFmt(parse(lw.date))}`;
     $('w-now').textContent = d3.format('.1f')(lw.weight);
-    $('w-delta').textContent = (lw.since_start > 0 ? '+' : lw.since_start < 0 ? '−' : '±') + d3.format('.1f')(Math.abs(lw.since_start));
-    for (const id of ['w-now', 'w-delta']) $(id).setAttribute('data-where', `date=${lw.date}`);
-    $('w-bf').textContent = last.body_fat_pct == null ? '—' : d3.format('.1f')(last.body_fat_pct);
-    $('w-lean').textContent = last.lean_kg == null ? '—' : d3.format('.1f')(last.lean_kg);
-    for (const id of ['w-bf', 'w-lean']) $(id).setAttribute('data-where', `date=${last.date}`);
+    const wp = $('w-prev'); wp.replaceChildren();
+    if (lw.d_weight != null) wp.append(mark(span('', signed(lw.d_weight, d3.format('.1f'))), 'weight_change', 'd_weight', where), ` vs ${md(parse(prev.date))}`);
+    $('w-delta').textContent = signed(lw.since_start, d3.format('.1f'));
+    $('w-start').textContent = `since ${md(parse(wc[0].date))}`;
+    for (const id of ['w-now', 'w-delta']) $(id).setAttribute('data-where', where);
+    const rr = rate && rate[0];
+    $('w-rate').textContent = rr && rr.kg_per_week != null ? signed(rr.kg_per_week, d3.format('.2f')) : '—';
+    $('w-rate-s').textContent = rr && rr.kg_per_week != null ? 'last 4 weeks' : 'needs 3 weigh-ins';
+
+    const comp = $('comp');
+    comp.replaceChildren();
+    for (const key of ['body_fat_pct', 'muscle_kg', 'lean_kg', 'bmr']) {
+      const b = BODY.find((x) => x.key === key), fm = bfmt(b);
+      const tile = span('bt-mini pick' + (bmetric === key ? ' sel' : ''));
+      tile.setAttribute('role', 'button'); tile.tabIndex = 0;
+      tile.setAttribute('aria-label', `Chart ${b.name}`);
+      tile.addEventListener('click', () => pickBody(key));
+      tile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickBody(key); } });
+      const short = { lean_kg: 'Lean', bmr: 'BMR' }[key] || b.name;
+      tile.append(span('k', short));
+      const v = span('v');
+      v.append(lw[key] == null ? span('', '—') : mark(span('', fm(lw[key])), 'weight_change', key, where));
+      const u = document.createElement('small'); u.textContent = key === 'bmr' ? '' : b.unit; v.append(u);
+      const s = span('s');
+      const dk = 'd_' + key;
+      if (lw[dk] != null) s.append(mark(span('', signed(lw[dk], fm)), 'weight_change', dk, where), key === 'bmr' ? ' kcal' : '');
+      else s.textContent = ' ';
+      tile.append(v, s);
+      comp.append(tile);
+    }
+    drawChips();
   }
 
   const failLine = (el) => {
@@ -586,77 +887,176 @@ window.dash = (() => {
   };
 
   // ---------- Controls ----------
-  const step = (dir) => { const ds = (dash.data('daily').data || []).map((r) => r.date); const i = ds.indexOf(day) + dir; if (i >= 0 && i < ds.length) { day = ds[i]; redraw(); } };
+  const step = (dir) => {
+    const ds = (dash.data('daily').data || []).map((r) => r.date);
+    const i = ds.indexOf(day) + dir;
+    if (i >= 0 && i < ds.length) { day = ds[i]; swipeDir = dir; redraw(true); }
+  };
   $('day-prev').addEventListener('click', () => step(-1));
   $('day-next').addEventListener('click', () => step(1));
-  const segBtns = [...document.querySelectorAll('.bt-seg button')];
-  const thumb = document.querySelector('.bt-seg .thumb');
-  segBtns.forEach((b, i) => b.addEventListener('click', () => {
-    metric = b.dataset.metric;
-    segBtns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-    thumb.style.transform = `translateX(${i * 100}%)`;
-    redraw();
-  }));
+  // swipe the Today card left/right to change days
+  (() => {
+    const card = $('today');
+    let sx = 0, sy = 0, on = false;
+    card.addEventListener('touchstart', (e) => { if (e.touches.length !== 1) return; on = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    card.addEventListener('touchend', (e) => {
+      if (!on) return; on = false;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
+  function segment(rootId, attr, onPick) {
+    const root = $(rootId);
+    const btns = [...root.querySelectorAll('button')];
+    const thumb = root.querySelector('.thumb');
+    const place = () => { const i = btns.findIndex((b) => b.getAttribute('aria-pressed') === 'true'); thumb.style.transform = `translateX(${Math.max(0, i) * 100}%)`; };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      place();
+      onPick(b.dataset[attr]);
+    }));
+    place();
+  }
+  segment('metric', 'metric', (v) => { metric = v; redraw(); });
+  segment('range', 'range', (v) => { range = Number(v); redraw(); });
 
-  function redraw() {
+  function redraw(dayOnly) {
     const prog = dash.data('progress'), daily = dash.data('daily'), targets = dash.data('targets'), food = dash.data('food_log');
-    const body = dash.data('body_log'), wc = dash.data('weight_change');
+    const wc = dash.data('weight_change'), rate = dash.data('weight_rate'), avg = dash.data('averages');
     if (prog.status === 'ok' && daily.status === 'ok' && daily.data.length) drawToday(prog.data, daily.data);
     else if ([prog.status, daily.status].includes('error')) failLine($('legend'));
-    if (food.status === 'ok' && day) drawMeals(food.data);
+    swipeDir = 0;
+    if (food.status === 'ok' && day) drawMeals(food.data, (daily.data || []).find((r) => r.date === day));
     else if (food.status === 'error') failLine($('meal-list'));
-    if (daily.status === 'ok' && targets.status === 'ok' && daily.data.length) drawHistory(daily.data, targets.data);
-    else if ([daily.status, targets.status].includes('error')) failLine($('history-chart'));
-    if (body.status === 'ok' && wc.status === 'ok' && wc.data.length) { drawBody(body.data, wc.data); drawWeight(wc.data); }
-    else if ([body.status, wc.status].includes('error')) failLine($('weight-chart'));
+    if (daily.status === 'ok' && targets.status === 'ok' && avg.status === 'ok' && daily.data.length) { drawAverages(avg.data); drawHistory(daily.data, targets.data, avg.data); }
+    else if ([daily.status, targets.status, avg.status].includes('error')) failLine($('history-chart'));
+    if (dayOnly === true) return;
+    if (wc.status === 'ok' && wc.data.length) { drawBody(wc.data, rate.status === 'ok' ? rate.data : null); drawBodyChart(wc.data); }
+    else if (wc.status === 'error') failLine($('weight-chart'));
   }
 
   dash.onData(redraw);
 })();
 </script>
+<!-- PAGE END -->
+<div class="bt-ptr" id="ptr" aria-hidden="true"><span class="bt-spin"></span></div>
+<style>
+.bt-ptr { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 6px); z-index: 20; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--g-glass-strong, rgba(255,255,255,.9)); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 4px 16px rgba(0,0,0,.15); transform: translateY(-60px) scale(.6); opacity: 0; pointer-events: none; transition: transform 220ms ease, opacity 220ms ease; }
+.bt-ptr .bt-spin { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid rgba(128,128,128,.3); border-top-color: #ff2d55; }
+.bt-ptr.pull { transition: none; }
+.bt-ptr.go .bt-spin { animation: bt-spin 700ms linear infinite; }
+@keyframes bt-spin { to { transform: rotate(360deg); } }
+@media (prefers-color-scheme: dark) { .bt-ptr { background: rgba(58,58,60,.9); } }
+</style>
 <script>
 (() => {
-  const KEY = 'bt-key';
-  const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, v); } catch {} } };
+  const KEY = 'bt-key', CACHE = 'bt-env';  // the cache holds the encrypted file only, never readable data
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} },
+  };
   const b64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
   const m = location.hash.match(/k=([A-Za-z0-9_-]+)/);
-  if (m) store.set(m[1]);
+  if (m) { ls.set(KEY, m[1]); history.replaceState(null, '', location.pathname + location.search); }
   const lock = document.getElementById('lock');
   const sync = document.createElement('p'); sync.className = 'bt-sync';
   document.querySelector('.bt-in').append(sync);
-  let loadedAt = 0, busy = false;
+  let loadedAt = 0, busy = false, shownStamp = '';
+  const fmtWhen = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'Asia/Tokyo', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const refreshBtn = (label) => Object.assign(document.createElement('button'), { textContent: label, onclick: () => load() });
+
+  async function open(env, k) {
+    const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(env.iv) }, key, b64(env.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  function show(d) {
+    lock.style.display = 'none';
+    if (d.exported_at !== shownStamp) {  // skip a redraw when nothing changed
+      shownStamp = d.exported_at;
+      dash.set({ food_log: d.food_log, body_log: d.body_log, targets: d.targets });
+    }
+    return d;
+  }
+
+  // Open instantly from the last download (works offline), then fetch the latest.
+  async function boot() {
+    const k = ls.get(KEY);
+    if (!k) { lock.style.display = 'flex'; return; }
+    const cached = ls.get(CACHE);
+    if (cached) {
+      try { const d = show(await open(JSON.parse(cached), k)); sync.replaceChildren(`Updated ${fmtWhen(d.exported_at)} · `, refreshBtn('Refresh')); }
+      catch { ls.del(CACHE); }
+    }
+    load();
+  }
 
   async function load() {
-    const k = store.get();
+    const k = ls.get(KEY);
     if (!k) { lock.style.display = 'flex'; return; }
     if (busy) return; busy = true;
-    sync.textContent = 'Updating…';
+    if (!shownStamp) sync.textContent = 'Updating…';
     try {
       const res = await fetch('data.enc?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const env = await res.json();
-      const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
-      let plain;
-      try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(env.iv) }, key, b64(env.ct)); }
-      catch { try { localStorage.removeItem(KEY); } catch {} lock.style.display = 'flex'; document.getElementById('lock-err').textContent = 'That key did not work.'; return; }
-      const d = JSON.parse(new TextDecoder().decode(plain));
-      lock.style.display = 'none';
-      dash.set({ food_log: d.food_log, body_log: d.body_log, targets: d.targets });
+      const text = await res.text();
+      const env = JSON.parse(text);
+      let d;
+      try { d = await open(env, k); }
+      catch { ls.del(KEY); ls.del(CACHE); lock.style.display = 'flex'; document.getElementById('lock-err').textContent = 'That key did not work.'; return; }
+      ls.set(CACHE, text);
+      show(d);
       loadedAt = Date.now();
-      const when = new Date(d.exported_at).toLocaleString('en-US', { timeZone: 'Asia/Tokyo', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-      sync.replaceChildren(`Updated ${when} · `, Object.assign(document.createElement('button'), { textContent: 'Refresh', onclick: load }));
+      sync.replaceChildren(`Updated ${fmtWhen(d.exported_at)} · `, refreshBtn('Refresh'));
     } catch (e) {
-      sync.replaceChildren('Could not update. ', Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: load }));
-      if (!loadedAt) dash.fail(e);
+      if (shownStamp) sync.replaceChildren('Offline · showing your last update. ', refreshBtn('Try again'));
+      else { sync.replaceChildren('Could not update. ', refreshBtn('Try again')); dash.fail(e); }
     } finally { busy = false; }
   }
+  window.btLoad = load;
+
   document.getElementById('lock-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const v = document.getElementById('lock-key').value.trim().replace(/^.*k=/, '');
-    if (v) { store.set(v); load(); }
+    if (v) { ls.set(KEY, v); load(); }
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - loadedAt > 30000) load(); });
-  load();
+
+  // Pull down from the top to refresh (the home-screen app has no browser refresh).
+  (() => {
+    const ptr = document.getElementById('ptr');
+    const TH = 70;
+    let y0 = null, dy = 0;
+    window.addEventListener('touchstart', (e) => { y0 = window.scrollY <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (y0 == null) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy <= 0 || window.scrollY > 0) { ptr.classList.remove('pull'); ptr.style.cssText = ''; return; }
+      const p = Math.min(1, dy / TH);
+      ptr.classList.add('pull');
+      ptr.style.opacity = p;
+      ptr.style.transform = `translateY(${Math.min(dy, TH) * 0.8 - 20}px) scale(${0.6 + 0.4 * p})`;
+      ptr.querySelector('.bt-spin').style.transform = `rotate(${dy * 4}deg)`;
+    }, { passive: true });
+    window.addEventListener('touchend', async () => {
+      if (y0 == null) return;
+      const go = dy >= TH;
+      y0 = null;
+      ptr.classList.remove('pull');
+      ptr.querySelector('.bt-spin').style.transform = '';
+      if (!go) { ptr.style.cssText = ''; return; }
+      ptr.style.opacity = 1; ptr.style.transform = 'translateY(36px) scale(1)';
+      ptr.classList.add('go');
+      const t0 = Date.now();
+      await load();
+      setTimeout(() => { ptr.classList.remove('go'); ptr.style.cssText = ''; }, Math.max(0, 600 - (Date.now() - t0)));
+    }, { passive: true });
+  })();
+
+  boot();
 })();
 </script>
 </body>
