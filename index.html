@@ -176,21 +176,6 @@ window.dash = (() => {
 @keyframes bt-in-r { from { opacity: 0; transform: translateX(-28px); } }
 
 /* Body */
-.bt-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.bt-stat { display: flex; flex-direction: column; gap: 0; min-width: 0; }
-.bt-stat .k { font-size: 13px; font-weight: 600; color: var(--g-label2); }
-.bt-stat .v { font-family: var(--f-round); font-size: 23px; line-height: 29px; font-weight: 700; white-space: nowrap; }
-.bt-stat .v small { font-size: 12px; font-weight: 600; color: var(--g-label2); margin-left: 2px; }
-.bt-stat .s { font-size: 12px; color: var(--g-label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bt-stat.accent .v { color: var(--c-weight); }
-.bt-comp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.bt-mini { background: var(--g-fill); border-radius: 16px; padding: 9px 10px 8px; display: flex; flex-direction: column; min-width: 0; }
-.bt-mini .k { font-size: 12px; font-weight: 600; color: var(--g-label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bt-mini .v { font-family: var(--f-round); font-size: 17px; line-height: 23px; font-weight: 700; white-space: nowrap; }
-.bt-mini .v small { font-size: 11px; font-weight: 600; color: var(--g-label2); margin-left: 1px; }
-.bt-mini .s { font-size: 11px; color: var(--g-label2); white-space: nowrap; }
-@media (max-width: 340px) { .bt-comp { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bt-stat .v { font-size: 20px; } }
-
 .bt-seg { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); background: var(--g-fill); border-radius: 999px; padding: 3px; }
 .bt-seg button {
   position: relative; z-index: 1; border: 0; background: transparent; color: var(--g-label);
@@ -201,7 +186,7 @@ window.dash = (() => {
   background: var(--g-sel); border-radius: 999px; box-shadow: 0 3px 10px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04);
   transition: transform 320ms cubic-bezier(.3, 1.3, .5, 1);
 }
-.bt-seg.sm { --n: 3; width: 150px; }
+.bt-seg.sm { --n: 3; width: 138px; }
 .bt-seg.sm button { min-height: 28px; padding: 6px 4px; font-size: 12px; }
 
 .bt-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px; scroll-padding-inline: 18px; -webkit-overflow-scrolling: touch; }
@@ -212,11 +197,6 @@ window.dash = (() => {
   transition: background 200ms ease, color 200ms ease;
 }
 .bt-chips button[aria-pressed="true"] { background: var(--c-weight); color: #fff; }
-.bt-bsum { align-items: flex-end; }
-.bt-bsum .v { color: var(--c-weight); }
-.bt-mini.pick { cursor: pointer; transition: transform 160ms ease; -webkit-tap-highlight-color: transparent; }
-.bt-mini.pick:active { transform: scale(.96); }
-.bt-mini.pick.sel { box-shadow: inset 0 0 0 1.5px var(--c-weight); }
 .bt-chart { position: relative; min-height: 160px; }
 .bt-chart svg { display: block; overflow: visible; }
 .bt-chart text { fill: var(--g-label2); font-family: var(--f-text); font-size: 11px; }
@@ -229,9 +209,12 @@ window.dash = (() => {
 .bt-tip .d { color: var(--g-label2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
 .bt-tip .v { font-family: var(--f-round); font-weight: 700; }
 
-/* 14-day summary */
-.bt-avg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.bt-avg .bt-mini .v { font-size: 20px; line-height: 25px; }
+/* Headline number above a chart, Apple Health style */
+.bt-big { display: flex; flex-direction: column; gap: 1px; min-width: 0; margin-top: -2px; }
+.bt-big .k { font-size: 13px; font-weight: 600; color: var(--g-label2); text-transform: uppercase; letter-spacing: .02em; }
+.bt-big .v { font-family: var(--f-round); font-size: 34px; line-height: 40px; font-weight: 700; white-space: nowrap; }
+.bt-big .v small { font-size: 17px; font-weight: 600; color: var(--g-label2); }
+.bt-big .s { font-size: 13px; color: var(--g-label2); }
 
 /* Meals */
 .bt-meals { display: flex; flex-direction: column; gap: 16px; }
@@ -293,40 +276,44 @@ window.dash = (() => {
   <section class="bt-card" id="body">
     <div class="bt-cardhead">
       <h2>Body</h2>
-      <span class="bt-note" id="weigh-date">—</span>
-    </div>
-    <div class="bt-hero">
-      <div class="bt-stat accent"><span class="k">Weight</span><span class="v"><span id="w-now" data-source="weight_change" data-field="weight">—</span><small>kg</small></span><span class="s" id="w-prev">—</span></div>
-      <div class="bt-stat"><span class="k">Trend</span><span class="v"><span id="w-rate" data-source="weight_rate" data-field="kg_per_week" data-row="0">—</span><small>kg/wk</small></span><span class="s" id="w-rate-s">—</span></div>
-      <div class="bt-stat"><span class="k">Since start</span><span class="v"><span id="w-delta" data-source="weight_change" data-field="since_start">—</span><small>kg</small></span><span class="s" id="w-start">—</span></div>
-    </div>
-    <div class="bt-comp" id="comp" data-source="weight_change"></div>
-    <div class="bt-chips" id="bmetric" role="group" aria-label="Body metric"></div>
-    <div class="bt-cardhead bt-bsum">
-      <div class="bt-stat"><span class="k" id="bm-name">Weight</span><span class="v"><span id="bm-now" data-source="weight_change">—</span><small id="bm-unit">kg</small></span><span class="s" id="bm-chg">—</span></div>
-      <div class="bt-seg sm" id="range" role="group" aria-label="Range">
+      <div class="bt-seg sm" id="range" role="group" aria-label="Body range">
         <span class="thumb" aria-hidden="true"></span>
         <button type="button" data-range="30" aria-pressed="false">1M</button>
         <button type="button" data-range="91" aria-pressed="true">3M</button>
         <button type="button" data-range="0" aria-pressed="false">All</button>
       </div>
     </div>
+    <div class="bt-chips" id="bmetric" role="group" aria-label="Body metric"></div>
+    <div class="bt-big">
+      <span class="v"><span id="bm-now" data-source="weight_change">—</span><small id="bm-unit"> kg</small></span>
+      <span class="s" id="bm-chg">—</span>
+    </div>
     <div class="bt-chart" id="weight-chart" data-source="weight_change"></div>
-    <p class="bt-note">Dots are weigh-ins, the line is the smoothed trend. Tap a tile or pick a metric above to chart it. Morning weigh-ins give the cleanest trend.</p>
   </section>
 
   <section class="bt-card" id="history">
-    <div class="bt-cardhead"><h2>Last 14 Days</h2></div>
-    <div class="bt-seg" id="metric" role="group" aria-label="Metric">
+    <div class="bt-cardhead">
+      <h2>Nutrition</h2>
+      <div class="bt-seg sm" id="hrange" role="group" aria-label="Nutrition range">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-range="30" aria-pressed="true">1M</button>
+        <button type="button" data-range="91" aria-pressed="false">3M</button>
+        <button type="button" data-range="0" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <div class="bt-seg" id="metric" role="group" aria-label="Macro">
       <span class="thumb" aria-hidden="true"></span>
       <button type="button" data-metric="kcal" aria-pressed="true">Calories</button>
       <button type="button" data-metric="protein" aria-pressed="false">Protein</button>
       <button type="button" data-metric="carbs" aria-pressed="false">Carbs</button>
       <button type="button" data-metric="fat" aria-pressed="false">Fat</button>
     </div>
-    <div class="bt-avg" id="avg" data-source="averages"></div>
+    <div class="bt-big" id="avg" data-source="averages">
+      <span class="k">Daily average</span>
+      <span class="v"><span id="av-now">—</span><small id="av-unit"> kcal</small></span>
+      <span class="s" id="av-sub">—</span>
+    </div>
     <div class="bt-chart" id="history-chart" data-source="daily targets averages"></div>
-    <p class="bt-note" id="history-note">Dashed line is your target, solid line your average. Tap a bar to open that day.</p>
   </section>
 
   <section class="bt-card" id="meals">
@@ -390,19 +377,24 @@ window.dash = (() => {
 
   dash.calc('averages', {
     inputs: ['daily', 'targets'],
-    title: '14-day averages',
-    description: 'Average per macro over the last 14 finished days (today and days with nothing logged are skipped), and how many of those days were on target: calories and carbs within 10% of target, protein at least 95%, fat at most 105%.',
+    title: 'Averages by range',
+    description: 'For each range (30 days, 91 days, all) and macro: the daily average over finished days (today and days with nothing logged are skipped) and how many of those days were on target: calories and carbs within 10% of target, protein at least 95%, fat at most 105%.',
     fn: (daily, targets) => {
       const t = targets[0] || {};
       const today = tokyoToday();
-      const days = daily.filter((d) => d.date < today).slice(-14).filter((d) => d.logged);
+      const done = daily.filter((d) => d.date < today);
       const ok = { kcal: (v, g) => Math.abs(v - g) <= g * 0.1, carbs: (v, g) => Math.abs(v - g) <= g * 0.1, protein: (v, g) => v >= g * 0.95, fat: (v, g) => v <= g * 1.05 };
-      return ['kcal', 'protein', 'carbs', 'fat'].map((m) => {
-        const target = Number(t[m]);
-        const avg = days.length ? days.reduce((s, d) => s + d[m], 0) / days.length : 0;
-        return { macro: m, avg: m === 'kcal' ? Math.round(avg) : Math.round(avg * 10) / 10, target, pct: target ? Math.round((avg / target) * 100) / 100 : 0,
-          on_target: days.filter((d) => ok[m](d[m], target)).length, days: days.length };
-      });
+      const rows = [];
+      for (const range of [30, 91, 0]) {
+        const days = (range ? done.slice(-range) : done).filter((d) => d.logged);
+        for (const m of ['kcal', 'protein', 'carbs', 'fat']) {
+          const target = Number(t[m]);
+          const avg = days.length ? days.reduce((s, d) => s + d[m], 0) / days.length : 0;
+          rows.push({ range, macro: m, avg: m === 'kcal' ? Math.round(avg) : Math.round(avg * 10) / 10, target, pct: target ? Math.round((avg / target) * 100) / 100 : 0,
+            on_target: days.filter((d) => ok[m](d[m], target)).length, days: days.length });
+        }
+      }
+      return rows;
     },
   });
 
@@ -492,6 +484,7 @@ window.dash = (() => {
   let shownToday = null;  // jump back to today whenever the JST date changes
   let metric = 'kcal';
   let range = 91;
+  let hrange = 30;
   let swipeDir = 0;
 
   const relLabel = (d) => {
@@ -678,32 +671,20 @@ window.dash = (() => {
     return out;
   }
 
-  // ---------- 14-day averages ----------
+  // ---------- Nutrition headline ----------
   function drawAverages(avg) {
-    const box = $('avg');
-    box.replaceChildren();
-    const r = avg.find((x) => x.macro === metric);
-    const i = avg.indexOf(r);
-    const m = MACROS.find((x) => x.key === metric);
-    const a = span('bt-mini');
-    a.append(span('k', 'Daily average'));
-    const v = span('v'); v.style.color = COLOR[metric];
-    v.append(mark(span('', r.days ? fmtV(metric, r.avg) : '—'), 'averages', 'avg', `macro=${metric}`));
-    const u = document.createElement('small'); u.textContent = unitOf(metric); v.append(u);
-    const s = span('s');
-    if (r.days) s.append(mark(span('', d3.format('.0%')(r.pct)), 'averages', 'pct', `macro=${metric}`), ` of ${fmtV(metric, r.target)}${unitOf(metric)}`);
-    else s.textContent = 'No finished days yet';
-    a.append(v, s);
-    const b = span('bt-mini');
-    b.append(span('k', 'Days on target'));
-    const v2 = span('v');
-    v2.append(mark(span('', String(r.on_target)), 'averages', 'on_target', `macro=${metric}`));
-    const u2 = document.createElement('small'); u2.append(' / ', mark(span('', String(r.days)), 'averages', 'days', `macro=${metric}`)); v2.append(u2);
-    const rule = { kcal: 'within 10% of target', carbs: 'within 10% of target', protein: 'at least 95% of target', fat: 'at or under target' }[metric];
-    b.append(v2, span('s', rule));
-    box.append(a, b);
-    box.dataset.row = String(i);
-    void m;
+    const r = avg.find((x) => x.macro === metric && x.range === hrange);
+    const where = `range=${hrange}&macro=${metric}`;
+    const now = $('av-now');
+    now.replaceChildren(r.days ? mark(span('', fmtV(metric, r.avg)), 'averages', 'avg', where) : '—');
+    now.style.color = COLOR[metric];
+    $('av-unit').textContent = unitOf(metric);
+    const sub = $('av-sub');
+    sub.replaceChildren();
+    if (!r.days) { sub.textContent = 'No finished days yet'; return; }
+    const rule = { kcal: 'on target', carbs: 'on target', protein: 'protein hit', fat: 'at or under target' }[metric];
+    sub.append(mark(span('', d3.format('.0%')(r.pct)), 'averages', 'pct', where), ` of ${fmtV(metric, r.target)}${unitOf(metric)} · ${rule} `,
+      mark(span('', String(r.on_target)), 'averages', 'on_target', where), ' of ', mark(span('', String(r.days)), 'averages', 'days', where), ' days');
   }
 
   // ---------- History bars ----------
@@ -712,19 +693,19 @@ window.dash = (() => {
     const box = $('history-chart');
     box.querySelector('svg')?.remove();
     const W = box.clientWidth || 320, H = 176;
-    const rows = daily.slice(-14);
+    const rows = hrange ? daily.slice(-hrange) : daily;
     const target = Number(targets[0][metric]);
-    const av = avg.find((x) => x.macro === metric);
+    const av = avg.find((x) => x.macro === metric && x.range === hrange);
     const m = MACROS.find((x) => x.key === metric);
     const ymax = Math.max(target * 1.15, d3.max(rows, (r) => r[metric]) || 0);
     const y = d3.scaleLinear([0, ymax], [H - 22, 8]).nice();
-    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${m.name} per day, last 14 days`);
+    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${m.name} per day`);
     svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', 0).attr('x2', W).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--g-hair)').attr('fill', 'none');
     const yAxis = svg.append('g').call(d3.axisRight(y).ticks(4).tickFormat(d3.format('~s'))).call(fixAxis);
     let right = 0; yAxis.selectAll('text').each(function () { right = Math.max(right, this.textContent.length * 6.6); });  // svg is not in the page yet, so estimate label width
     yAxis.attr('transform', `translate(${W - right - 6},0)`).selectAll('text').attr('x', 4).attr('dy', '-0.35em');
-    const x = d3.scaleBand(rows.map((r) => r.date), [0, W - right - 12]).padding(0.3);
-    const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - right) / 44)));
+    const x = d3.scaleBand(rows.map((r) => r.date), [0, W - right - 12]).padding(rows.length > 40 ? 0.2 : 0.3);
+    const every = [1, 2, 7, 14, 28].find((e) => rows.length / e <= Math.max(1, Math.floor((W - right) / 46))) || Math.ceil(rows.length / 5);
     svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.date).filter((_, i) => (rows.length - 1 - i) % every === 0)).tickFormat((d) => md(parse(d)))).call(fixAxis);
     const bw = Math.min(28, x.bandwidth());
     const tip = tipFor(box);
@@ -738,12 +719,12 @@ window.dash = (() => {
       .attr('fill', 'transparent').style('cursor', 'pointer')
       .on('click', pick).on('pointerenter', (ev, d) => { if (ev.pointerType === 'mouse') show(d); }).on('pointerleave', () => tip.hide());
     const logged = rows.filter((d) => d.logged);
-    const animate = !reduceMotion() && (!historyDrawn || lastMetric !== metric);
+    const animate = !reduceMotion() && (!historyDrawn || lastMetric !== metric + hrange);
     const bars = svg.append('g').style('pointer-events', 'none').selectAll('rect').data(logged).join('rect')
       .attr('x', (d) => x(d.date) + (x.bandwidth() - bw) / 2).attr('width', bw)
-      .attr('rx', (d) => Math.min(8, bw / 2, Math.max(1, (y(0) - y(d[metric])) / 2))).style('fill', COLOR[metric]).style('opacity', (d) => (d.date === day ? 1 : 0.5))
+      .attr('rx', (d) => Math.min(8, bw / 2, bw / 2.5, Math.max(1, (y(0) - y(d[metric])) / 2))).style('fill', COLOR[metric]).style('opacity', (d) => (d.date === day ? 1 : 0.5))
       .attr('y', y(0)).attr('height', 0);
-    (animate ? bars.transition().duration(550).delay((d, i) => i * 18).ease(d3.easeCubicOut) : bars)
+    (animate ? bars.transition().duration(550).delay((d, i) => i * Math.min(18, 300 / rows.length)).ease(d3.easeCubicOut) : bars)
       .attr('y', (d) => y(d[metric])).attr('height', (d) => Math.max(0, y(0) - y(d[metric])));
     // days with nothing logged: a hollow stub instead of a zero bar
     svg.append('g').style('pointer-events', 'none').selectAll('rect').data(rows.filter((d) => !d.logged)).join('rect')
@@ -751,9 +732,8 @@ window.dash = (() => {
       .attr('rx', 4).attr('fill', 'none').style('stroke', 'var(--g-label3)').attr('stroke-dasharray', '2 2')
       .style('opacity', (d) => (d.date === day ? 1 : 0.7));
     svg.append('line').attr('x1', 0).attr('x2', W - right - 8).attr('y1', y(target)).attr('y2', y(target)).style('stroke', COLOR[metric]).attr('stroke-width', 1.5).attr('stroke-dasharray', '3 4').attr('fill', 'none').style('pointer-events', 'none');
-    if (av && av.days) svg.append('line').attr('x1', 0).attr('x2', W - right - 8).attr('y1', y(av.avg)).attr('y2', y(av.avg)).style('stroke', 'var(--g-label)').style('opacity', .55).attr('stroke-width', 1.5).attr('fill', 'none').style('pointer-events', 'none');
     box.prepend(svg.node());
-    historyDrawn = true; lastMetric = metric;
+    historyDrawn = true; lastMetric = metric + hrange;
   }
 
   // ---------- Body metric chart ----------
@@ -761,11 +741,11 @@ window.dash = (() => {
   let bmetric = 'weight';
   const bdef = () => BODY.find((b) => b.key === bmetric);
   const bfmt = (b) => (b.key === 'bmr' ? fmt0 : d3.format(b.f));
-  function drawBodyChart(wc) {
-    const b = bdef(), key = b.key, tkey = 'trend_' + key, fm = bfmt(b);
+  function drawBodyChart(wc, rate) {
+    const b = bdef(), key = b.key, fm = bfmt(b);
     const box = $('weight-chart');
     box.querySelector('svg')?.remove();
-    const W = box.clientWidth || 320, H = 170;
+    const W = box.clientWidth || 320, H = 180;
     const all = wc.filter((r) => r[key] != null).map((r) => ({ ...r, d: parse(r.date) }));
     if (!all.length) return;
     const lastD = all[all.length - 1].d;
@@ -773,52 +753,56 @@ window.dash = (() => {
     let rows = all.filter((r) => r.d >= from);
     if (rows.length < 2) rows = all.slice(-2);
 
-    // summary above the chart: latest value and change across the range shown
+    // headline: latest reading, then its date and the change across the range shown
     const lw = all[all.length - 1], fw = rows[0];
-    $('bm-name').textContent = b.name;
     const now = $('bm-now');
     now.textContent = fm(lw[key]);
+    now.style.color = 'var(--c-weight)';
     now.setAttribute('data-field', key); now.setAttribute('data-where', `date=${lw.date}`);
     $('bm-unit').textContent = b.unit ? ` ${b.unit}` : '';
-    const chg = lw[key] - fw[key];
-    $('bm-chg').textContent = rows.length > 1 ? `${signed(Math.round(chg * 100) / 100, b.f === '.0f' ? fmt0 : b.f === '.2f' ? d3.format('.2f') : d3.format('.1f'))}${b.unit && b.unit !== '%' ? ' ' + b.unit : b.unit}${range === 30 ? ' in 1 month' : range === 91 ? ' in 3 months' : ' since ' + md(all[0].d)}` : ' ';
+    const cf = b.f === '.0f' ? fmt0 : b.f === '.2f' ? d3.format('.2f') : d3.format('.1f');
+    const unitS = b.unit && b.unit !== '%' ? ' ' + b.unit : b.unit;
+    const parts = [shortFmt(lw.d)];
+    if (rows.length > 1) parts.push(`${signed(Math.round((lw[key] - fw[key]) * 100) / 100, cf)}${unitS} ${range === 30 ? 'in 1 month' : range === 91 ? 'in 3 months' : 'since ' + shortFmt(all[0].d)}`);
+    const rr = rate && rate[0];
+    if (key === 'weight' && rr && rr.kg_per_week != null) parts.push(`${signed(rr.kg_per_week, d3.format('.2f'))} kg/week lately`);
+    $('bm-chg').textContent = parts.join(' · ');
 
-    const ys = rows.flatMap((r) => [r[key], r[tkey]]);
-    const ext = d3.extent(ys);
+    const ext = d3.extent(rows, (r) => r[key]);
     const minPad = { weight: 0.4, bmr: 5, visceral_fat: 1, body_age: 1, bone_kg: 0.03 }[key] ?? 0.3;
-    const pad = Math.max(minPad, (ext[1] - ext[0]) * 0.18);
+    const pad = Math.max(minPad, (ext[1] - ext[0]) * 0.15);
     const y = d3.scaleLinear([ext[0] - pad, ext[1] + pad], [H - 22, 10]).nice();
     let xd = d3.extent(rows, (r) => r.d);
     if (+xd[0] === +xd[1]) xd = [d3.utcDay.offset(xd[0], -1), d3.utcDay.offset(xd[1], 1)];
-    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${b.name} and trend over time`);
-    svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', 0).attr('x2', W).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--g-hair)').attr('fill', 'none');
+    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${b.name} over time`);
+    svg.append('g').selectAll('line').data(y.ticks(3)).join('line').attr('x1', 0).attr('x2', W).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--g-hair)').attr('fill', 'none');
     const tf = ['bmr', 'visceral_fat', 'body_age'].includes(key) ? d3.format(',.0f') : key === 'bone_kg' ? d3.format('.2f') : d3.format('.1f');
-    const yAxis = svg.append('g').call(d3.axisRight(y).ticks(4).tickFormat(tf)).call(fixAxis);
+    const yAxis = svg.append('g').call(d3.axisRight(y).ticks(3).tickFormat(tf)).call(fixAxis);
     let right = 0; yAxis.selectAll('text').each(function () { right = Math.max(right, this.textContent.length * 6.6); });  // svg is not in the page yet, so estimate label width
     yAxis.attr('transform', `translate(${W - right - 6},0)`).selectAll('text').attr('x', 4).attr('dy', '-0.35em');
-    const x = d3.scaleUtc(xd, [14, W - right - 22]);
-    svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(dateTicks(x, 46)).tickFormat(md)).call(fixAxis);
+    const x = d3.scaleUtc(xd, [6, W - right - 18]);
+    svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).tickValues(dateTicks(x, 52)).tickFormat(md)).call(fixAxis);
     const gid = 'bt-wgrad';
     const grad = svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-    [[0, .28], [.6, .08], [1, 0]].forEach(([o, a]) => grad.append('stop').attr('offset', o).style('stop-color', 'var(--c-weight)').style('stop-opacity', a));
+    [[0, .3], [.7, .06], [1, 0]].forEach(([o, a]) => grad.append('stop').attr('offset', o).style('stop-color', 'var(--c-weight)').style('stop-opacity', a));
     const curve = d3.curveMonotoneX;
-    svg.append('path').datum(rows).attr('d', d3.area((r) => x(r.d), y.range()[0], (r) => y(r[tkey])).curve(curve)).attr('fill', `url(#${gid})`);
-    const line = svg.append('path').datum(rows).attr('d', d3.line((r) => x(r.d), (r) => y(r[tkey])).curve(curve)).attr('fill', 'none')
-      .style('stroke', 'var(--c-weight)').attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    svg.append('path').datum(rows).attr('d', d3.area((r) => x(r.d), y.range()[0], (r) => y(r[key])).curve(curve)).attr('fill', `url(#${gid})`);
+    const line = svg.append('path').datum(rows).attr('d', d3.line((r) => x(r.d), (r) => y(r[key])).curve(curve)).attr('fill', 'none')
+      .style('stroke', 'var(--c-weight)').attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
     if (!reduceMotion()) {
       const L = line.node().getTotalLength ? line.node().getTotalLength() : 0;
-      if (L) line.attr('stroke-dasharray', `${L} ${L}`).attr('stroke-dashoffset', L).transition().duration(800).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0).on('end', function () { this.removeAttribute('stroke-dasharray'); });
+      if (L) line.attr('stroke-dasharray', `${L} ${L}`).attr('stroke-dashoffset', L).transition().duration(700).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0).on('end', function () { this.removeAttribute('stroke-dasharray'); });
     }
+    const last = rows[rows.length - 1];
+    svg.append('circle').attr('cx', x(last.d)).attr('cy', y(last[key])).attr('r', 5).style('fill', 'var(--c-weight)').style('stroke', 'var(--g-canvas)').attr('stroke-width', 2);
+    // tap anywhere on the chart for the nearest reading
     const tip = tipFor(box);
-    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r[key]))
-      .attr('r', (r, i) => (i === rows.length - 1 ? 5.5 : 3.5)).style('fill', 'var(--c-weight)').style('opacity', (r, i) => (i === rows.length - 1 ? 1 : 0.6))
-      .style('stroke', 'var(--g-canvas)').attr('stroke-width', 1.5);
+    const hover = svg.append('circle').attr('r', 4.5).style('fill', 'var(--c-weight)').style('stroke', 'var(--g-canvas)').attr('stroke-width', 2).style('opacity', 0).style('pointer-events', 'none');
     const vfmt = key === 'weight' ? d3.format('.2f') : fm;
-    // wide invisible targets so dots are easy to tap
-    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.d)).attr('cy', (r) => y(r[key])).attr('r', 14)
-      .attr('fill', 'transparent').style('cursor', 'pointer')
-      .on('pointerenter click', (ev, r) => tip.show(x(r.d), y(r[key]), dayFmt(r.d), `${vfmt(r[key])}${b.unit ? ' ' + b.unit : ''} · trend ${fm(r[tkey])}`))
-      .on('pointerleave', () => tip.hide());
+    const near = (ev) => { const [px] = d3.pointer(ev, svg.node()); const t = x.invert(px); return rows.reduce((a, r) => (Math.abs(r.d - t) < Math.abs(a.d - t) ? r : a)); };
+    const showAt = (ev) => { const r = near(ev); hover.attr('cx', x(r.d)).attr('cy', y(r[key])).style('opacity', 1); tip.show(x(r.d), y(r[key]), dayFmt(r.d), `${vfmt(r[key])}${b.unit ? ' ' + b.unit : ''}`); };
+    svg.append('rect').attr('x', 0).attr('y', 0).attr('width', W - right - 8).attr('height', H - 20).attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('click pointermove', showAt).on('pointerleave', () => { tip.hide(); hover.style('opacity', 0); });
     box.prepend(svg.node());
   }
 
@@ -838,46 +822,6 @@ window.dash = (() => {
     const btn = $('bmetric').querySelector(`[data-k="${k}"]`);
     if (btn) btn.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
     redraw();
-  }
-
-  // ---------- Body stats ----------
-  function drawBody(wc, rate) {
-    const lw = wc[wc.length - 1];
-    const prev = wc[wc.length - 2];
-    const where = `date=${lw.date}`;
-    $('weigh-date').textContent = `Weighed ${shortFmt(parse(lw.date))}`;
-    $('w-now').textContent = d3.format('.1f')(lw.weight);
-    const wp = $('w-prev'); wp.replaceChildren();
-    if (lw.d_weight != null) wp.append(mark(span('', signed(lw.d_weight, d3.format('.1f'))), 'weight_change', 'd_weight', where), ` vs ${md(parse(prev.date))}`);
-    $('w-delta').textContent = signed(lw.since_start, d3.format('.1f'));
-    $('w-start').textContent = `since ${md(parse(wc[0].date))}`;
-    for (const id of ['w-now', 'w-delta']) $(id).setAttribute('data-where', where);
-    const rr = rate && rate[0];
-    $('w-rate').textContent = rr && rr.kg_per_week != null ? signed(rr.kg_per_week, d3.format('.2f')) : '—';
-    $('w-rate-s').textContent = rr && rr.kg_per_week != null ? 'last 4 weeks' : 'needs 3 weigh-ins';
-
-    const comp = $('comp');
-    comp.replaceChildren();
-    for (const key of ['body_fat_pct', 'muscle_kg', 'lean_kg', 'bmr']) {
-      const b = BODY.find((x) => x.key === key), fm = bfmt(b);
-      const tile = span('bt-mini pick' + (bmetric === key ? ' sel' : ''));
-      tile.setAttribute('role', 'button'); tile.tabIndex = 0;
-      tile.setAttribute('aria-label', `Chart ${b.name}`);
-      tile.addEventListener('click', () => pickBody(key));
-      tile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickBody(key); } });
-      const short = { lean_kg: 'Lean', bmr: 'BMR' }[key] || b.name;
-      tile.append(span('k', short));
-      const v = span('v');
-      v.append(lw[key] == null ? span('', '—') : mark(span('', fm(lw[key])), 'weight_change', key, where));
-      const u = document.createElement('small'); u.textContent = key === 'bmr' ? '' : b.unit; v.append(u);
-      const s = span('s');
-      const dk = 'd_' + key;
-      if (lw[dk] != null) s.append(mark(span('', signed(lw[dk], fm)), 'weight_change', dk, where), key === 'bmr' ? ' kcal' : '');
-      else s.textContent = ' ';
-      tile.append(v, s);
-      comp.append(tile);
-    }
-    drawChips();
   }
 
   const failLine = (el) => {
@@ -919,6 +863,7 @@ window.dash = (() => {
   }
   segment('metric', 'metric', (v) => { metric = v; redraw(); });
   segment('range', 'range', (v) => { range = Number(v); redraw(); });
+  segment('hrange', 'range', (v) => { hrange = Number(v); redraw(); });
 
   function redraw(dayOnly) {
     const prog = dash.data('progress'), daily = dash.data('daily'), targets = dash.data('targets'), food = dash.data('food_log');
@@ -931,7 +876,7 @@ window.dash = (() => {
     if (daily.status === 'ok' && targets.status === 'ok' && avg.status === 'ok' && daily.data.length) { drawAverages(avg.data); drawHistory(daily.data, targets.data, avg.data); }
     else if ([daily.status, targets.status, avg.status].includes('error')) failLine($('history-chart'));
     if (dayOnly === true) return;
-    if (wc.status === 'ok' && wc.data.length) { drawBody(wc.data, rate.status === 'ok' ? rate.data : null); drawBodyChart(wc.data); }
+    if (wc.status === 'ok' && wc.data.length) { drawChips(); drawBodyChart(wc.data, rate.status === 'ok' ? rate.data : null); }
     else if (wc.status === 'error') failLine($('weight-chart'));
   }
 
